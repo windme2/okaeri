@@ -109,7 +109,8 @@ function BookingModal({ item, onClose }: { item: BookingItem; onClose: () => voi
         className="absolute inset-0 bg-brand-950/50 backdrop-blur-sm"
       />
       <motion.div
-        className="relative w-full max-w-lg rounded-t-3xl bg-white shadow-lift sm:rounded-3xl"
+        // cap to the viewport and scroll inside, so tall content (the boarding pass) never pushes the header off a short phone screen
+        className="relative max-h-[92dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-3xl bg-white shadow-lift sm:max-h-[calc(100dvh-3rem)] sm:rounded-3xl"
         initial={{ y: 60, scale: 0.96, opacity: 0 }}
         animate={{ y: 0, scale: 1, opacity: 1 }}
         exit={{ y: 40, scale: 0.97, opacity: 0 }}

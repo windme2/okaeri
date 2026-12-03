@@ -375,12 +375,13 @@ function Results({
         </button>
       </div>
 
-      <motion.ul layout className="mt-4 grid gap-3 lg:grid-cols-2">
+      <motion.ul layout className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
         <AnimatePresence mode="popLayout" initial={false}>
           {deals.map((d, i) => (
             <motion.li
               key={d.id}
               layout
+              className="min-w-0"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97 }}
@@ -415,7 +416,7 @@ function DealRow({
   const t = deal.timeline;
 
   return (
-    <div className="flex h-full items-center gap-4 rounded-2xl border border-slate-100 bg-white p-4 transition hover:border-brand-200 hover:shadow-soft">
+    <div className="flex h-full items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3 transition sm:gap-4 sm:p-4 hover:border-brand-200 hover:shadow-soft">
       <span
         className="grid size-11 shrink-0 place-items-center rounded-xl text-sm font-bold text-white"
         style={{ background: `linear-gradient(135deg, hsl(${deal.hue} 70% 55%), hsl(${deal.hue + 25} 70% 42%))` }}
@@ -426,7 +427,7 @@ function DealRow({
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="truncate text-sm font-semibold text-ink">{deal.title}</p>
+          <p className="min-w-0 max-w-full truncate text-sm font-semibold text-ink">{deal.title}</p>
           {deal.badge && <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">{deal.badge}</span>}
         </div>
         {t ? (
@@ -472,7 +473,7 @@ function DealRow({
               carrier: deal.title,
             })
           }
-          className="mt-2 rounded-full bg-brand-600 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-700"
+          className="mt-2 rounded-full bg-brand-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-700"
         >
           Book
         </button>

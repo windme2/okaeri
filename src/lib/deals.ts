@@ -27,6 +27,10 @@ export type Deal = {
   priceNote: string;
   perPerson: boolean;
   minutes?: number;
+  /** flights: number of stops, for the stops filter */
+  stops?: number;
+  /** can be cancelled for free; shown as a filter on stays */
+  freeCancel?: boolean;
   timeline?: { depart: string; arrive: string; plusDays: number; duration: string; stops: string; route: string };
 };
 
@@ -82,7 +86,7 @@ function flights(q: SearchQuery, rnd: () => number): SearchResult | string {
   const directMin = (km / 820) * 60 + 35;
   const base = 55 + km * 0.072;
 
-  const deals: Deal[] = Array.from({ length: 7 }, (_, i) => {
+  const deals: Deal[] = Array.from({ length: 10 }, (_, i) => {
     const air = AIRLINES[Math.floor(rnd() * AIRLINES.length)];
     const stops = km > 9500 ? 1 + Math.round(rnd() * 0.6) : km < 2200 ? 0 : rnd() < 0.55 ? 0 : 1;
     const minutes = directMin * (0.96 + rnd() * 0.09) * (stops ? 1.12 : 1) + stops * (80 + rnd() * 170);
@@ -100,6 +104,7 @@ function flights(q: SearchQuery, rnd: () => number): SearchResult | string {
       priceNote: "per traveler",
       perPerson: true,
       minutes,
+      stops,
       timeline: {
         depart: hhmm(depart),
         arrive: hhmm(arrive),
@@ -134,12 +139,14 @@ function hotels(q: SearchQuery, rnd: () => number): SearchResult | string {
     const stars = 3 + Math.floor(rnd() * 3);
     const nightly = tierBase * (0.55 + (stars - 3) * 0.55) * (0.85 + rnd() * 0.4);
     const rating = Math.round((7.6 + rnd() * 2.1) * 10) / 10;
+    const freeCancel = rnd() < 0.6;
     return {
       id: `h${i}`,
       title: name,
       initials: initials(name),
       hue: 190 + Math.floor(rnd() * 80),
-      details: [`${stars}-star hotel`, `${(0.3 + rnd() * 4).toFixed(1)} km from centre`, rnd() < 0.6 ? "Free cancellation" : "Breakfast included"],
+      details: [`${stars}-star hotel`, `${(0.3 + rnd() * 4).toFixed(1)} km from centre`, freeCancel ? "Free cancellation" : "Breakfast included"],
+      freeCancel,
       rating,
       price: Math.round(nightly * nights),
       priceNote: `${nights} night${nights > 1 ? "s" : ""} total`,

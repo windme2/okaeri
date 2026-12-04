@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, ChevronDown, Heart, X } from "lucide-react";
+import { Check, ChevronDown, Heart, Luggage, X } from "lucide-react";
+import Link from "next/link";
 import { PACKAGES, img } from "@/lib/data";
 import { useBooking } from "./booking";
 import { popoverMotion, usePopover } from "./popover";
-import { Money, useCurrency, useWishlist, type Currency } from "./prefs";
+import { Money, useCurrency, useTrips, useWishlist, type Currency } from "./prefs";
 
 const pill = (light: boolean) =>
   light ? "bg-white/15 text-white ring-1 ring-white/40 backdrop-blur" : "bg-white text-ink ring-1 ring-brand-100";
@@ -175,5 +176,28 @@ export function WishlistButton({ light }: { light: boolean }) {
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+export function TripsButton({ light, className = "grid" }: { light: boolean; className?: string }) {
+  const { trips } = useTrips();
+  return (
+    <Link href="/trips" aria-label={`My trips, ${trips.length} booked`} className={`relative size-10 place-items-center rounded-full transition ${className} ${pill(light)}`}>
+      <Luggage className="size-4" />
+      <AnimatePresence>
+        {trips.length > 0 && (
+          <motion.span
+            key={trips.length}
+            initial={{ scale: 0.3, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.3, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 500, damping: 18 }}
+            className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-brand-600 px-1 text-[10px] font-bold leading-5 text-white ring-2 ring-white"
+          >
+            {trips.length}
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </Link>
   );
 }

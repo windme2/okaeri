@@ -2,6 +2,7 @@
 
 import { animate } from "motion/react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { BookingItem } from "./booking";
 
 /** Tiny localStorage-backed store, safe for SSR (server always sees the initial value). */
 function createStore<T>(key: string, initial: T) {
@@ -106,4 +107,53 @@ export function useWishlist() {
   const ids = useSyncExternalStore(wishStore.subscribe, wishStore.get, wishStore.getServer);
   const toggle = (id: string) => wishStore.set(ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]);
   return { ids, has: (id: string) => ids.includes(id), toggle };
+}
+
+/* ---------- recent searches ---------- */
+
+export type RecentSearch = {
+  tab: "Flights" | "Hotels" | "Cars" | "Experiences";
+  values: Record<string, string>;
+  /** e.g. "Bangkok to Tokyo" */
+  label: string;
+};
+
+const RECENT_MAX = 5;
+const recentStore = createStore<RecentSearch[]>("okaeri:recent-searches", []);
+
+export function useRecentSearches() {
+  const list = useSyncExternalStore(recentStore.subscribe, recentStore.get, recentStore.getServer);
+  // one chip per thing the visitor can tell apart (tab, place, dates); a re-run with other
+  // guests or car type replaces the older chip instead of showing two identical labels
+  const key = (r: RecentSearch) => [r.tab, r.label, r.values.start ?? "", r.values.end ?? ""].join("|");
+  return {
+    list,
+    /** newest first; a repeat search moves to the top instead of appearing twice */
+    add: (r: RecentSearch) => recentStore.set([r, ...recentStore.get().filter((x) => key(x) !== key(r))].slice(0, RECENT_MAX)),
+    remove: (r: RecentSearch) => recentStore.set(recentStore.get().filter((x) => key(x) !== key(r))),
+    clear: () => recentStore.set([]),
+  };
+}
+
+/* ---------- my trips ---------- */
+
+export type Trip = {
+  reference: string;
+  /** the BookingItem that was confirmed */
+  item: BookingItem;
+  travelers: number;
+  date: string;
+  /** ms since epoch */
+  bookedAt: number;
+};
+
+const tripStore = createStore<Trip[]>("okaeri:trips", []);
+
+export function useTrips() {
+  const trips = useSyncExternalStore(tripStore.subscribe, tripStore.get, tripStore.getServer);
+  return {
+    trips,
+    add: (t: Trip) => tripStore.set([t, ...tripStore.get()]),
+    cancel: (reference: string) => tripStore.set(tripStore.get().filter((t) => t.reference !== reference)),
+  };
 }

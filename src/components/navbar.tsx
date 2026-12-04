@@ -1,18 +1,21 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { Luggage, Menu, X } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { Logo } from "./paper-plane";
-import { CurrencySwitch, WishlistButton } from "./nav-extras";
+import { CurrencySwitch, TripsButton, WishlistButton } from "./nav-extras";
+import { useTrips } from "./prefs";
 
+// "/#…" so the links also lead back from other pages such as /trips
 const LINKS = [
-  { label: "Home", href: "#top" },
-  { label: "Packages", href: "#packages" },
-  { label: "Destinations", href: "#destinations" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "How it works", href: "#how" },
-  { label: "Stories", href: "#stories" },
+  { label: "Home", href: "/#top" },
+  { label: "Packages", href: "/#packages" },
+  { label: "Destinations", href: "/#destinations" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "How it works", href: "/#how" },
+  { label: "Stories", href: "/#stories" },
 ];
 
 export function Navbar() {
@@ -21,6 +24,7 @@ export function Navbar() {
   const [hidden, setHidden] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
+  const { trips } = useTrips();
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -39,14 +43,14 @@ export function Navbar() {
           scrolled ? "bg-white/75 shadow-soft ring-1 ring-brand-100 backdrop-blur-xl" : "bg-transparent"
         }`}
       >
-        <a href="#top" aria-label="Okaeri home">
+        <Link href="/#top" aria-label="Okaeri home">
           <Logo light={!scrolled} />
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-1 lg:flex" onMouseLeave={() => setHovered(null)}>
           {LINKS.map((l) => (
             <li key={l.label} className="relative">
-              <a
+              <Link
                 href={l.href}
                 onMouseEnter={() => setHovered(l.label)}
                 className={`relative z-10 block px-4 py-2 text-sm font-medium transition-colors ${
@@ -54,7 +58,7 @@ export function Navbar() {
                 }`}
               >
                 {l.label}
-              </a>
+              </Link>
               {hovered === l.label && (
                 <motion.span
                   layoutId="nav-hover"
@@ -66,9 +70,11 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <CurrencySwitch light={!scrolled} />
           <WishlistButton light={!scrolled} />
+          {/* phones: My trips moves into the menu so the logo has room */}
+          <TripsButton light={!scrolled} className="hidden sm:grid" />
           <button
             onClick={() => setMobile((m) => !m)}
             className={`grid size-10 place-items-center rounded-full lg:hidden ${scrolled ? "text-ink" : "text-white"}`}
@@ -91,15 +97,26 @@ export function Navbar() {
           >
             {LINKS.map((l, i) => (
               <motion.li key={l.label} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i }}>
-                <a
+                <Link
                   href={l.href}
                   onClick={() => setMobile(false)}
                   className="block rounded-xl px-4 py-3 font-medium text-ink hover:bg-brand-50"
                 >
                   {l.label}
-                </a>
+                </Link>
               </motion.li>
             ))}
+            <motion.li initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * LINKS.length }} className="sm:hidden">
+              <Link
+                href="/trips"
+                onClick={() => setMobile(false)}
+                className="mt-1 flex items-center gap-2 rounded-xl border-t border-slate-100 px-4 py-3 font-medium text-ink hover:bg-brand-50"
+              >
+                <Luggage className="size-4 text-brand-600" />
+                My trips
+                {trips.length > 0 && <span className="ml-auto rounded-full bg-brand-600 px-2 text-xs font-bold leading-5 text-white">{trips.length}</span>}
+              </Link>
+            </motion.li>
           </motion.ul>
         )}
       </AnimatePresence>

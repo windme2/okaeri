@@ -11,7 +11,7 @@ const LABEL_FMT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "sho
 const SHORT_FMT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", calendar: "gregory" });
 
 /** "YYYY-MM-DD" <-> local Date, without timezone drift. */
-const toISO = (d: Date) =>
+export const toISO = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 export const fromISO = (s: string) => {
   const [y, m, d] = s.split("-").map(Number);

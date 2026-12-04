@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Calendar, Check, Minus, Plus, ShieldCheck, X } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
@@ -8,7 +9,7 @@ import { img } from "@/lib/data";
 import { BoardingPass, DownloadButton, useDownloadImage } from "./boarding-pass";
 import { DatePicker } from "./date-picker";
 import { useScrollLock } from "./popover";
-import { Money, toDisplay, useCurrency } from "./prefs";
+import { Money, toDisplay, useCurrency, useTrips, type Currency } from "./prefs";
 
 export type BookingItem = {
   title: string;
@@ -56,6 +57,20 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
+/**
+ * Price lines in the shown currency, built from the rounded unit price so they add up.
+ * Shared by the booking modal and My trips so both show the same total.
+ */
+export function bookingTotals(item: BookingItem, travelers: number, currency: Currency) {
+  const unit = toDisplay(item.price, currency);
+  const subtotal = (item.perPerson ?? true) ? unit * travelers : unit;
+  const taxes = Math.round(subtotal * 0.07);
+  return { unit, subtotal, taxes, total: subtotal + taxes };
+}
+
+/** Travelers to print on the pass: a whole stay or rental keeps the party size from the search. */
+export const passTravelers = (item: BookingItem, travelers: number) => ((item.perPerson ?? true) ? travelers : (item.travelers ?? travelers));
+
 /** Label for the price line when it isn't multiplied by travelers. */
 const TOTAL_LABEL: Partial<Record<NonNullable<BookingItem["kind"]>, string>> = {
   plan: "Travel style add-on",
@@ -81,14 +96,15 @@ function BookingModal({ item, onClose }: { item: BookingItem; onClose: () => voi
   const { busy: saving, download } = useDownloadImage();
   // work in the shown currency from the rounded unit price, so the lines add up to the total
   const [currency] = useCurrency();
-  const unit = toDisplay(item.price, currency);
-  const subtotal = perPerson ? unit * travelers : unit;
-  const taxes = Math.round(subtotal * 0.07);
+  const { unit, subtotal, taxes } = bookingTotals(item, travelers, currency);
+  const { add: saveTrip } = useTrips();
 
   const confirm = () => {
     setStatus("loading");
     setTimeout(() => {
-      setRef("OK-" + Math.random().toString(36).slice(2, 8).toUpperCase());
+      const reference = "OK-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+      saveTrip({ reference, item, travelers, date, bookedAt: Date.now() });
+      setRef(reference);
       setStatus("done");
     }, 1400);
   };
@@ -116,9 +132,10 @@ function BookingModal({ item, onClose }: { item: BookingItem; onClose: () => voi
         exit={{ y: 40, scale: 0.97, opacity: 0 }}
         transition={{ duration: 0.55, ease }}
       >
-        <div className="relative h-40 overflow-hidden rounded-t-3xl">
+        {/* shorter photo once confirmed, so the pass and its buttons fit without scrolling */}
+        <div className={`relative overflow-hidden rounded-t-3xl transition-[height] duration-500 ${status === "done" ? "h-28" : "h-40"}`}>
           <Image src={img(item.image, 900)} alt="" fill sizes="512px" className="object-cover" />
-          <div className="absolute inset-0 bg-linear-to-t from-brand-950/80 via-brand-950/20 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-brand-950/85 via-brand-950/45 to-brand-950/10" />
           <button
             onClick={onClose}
             className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-white/20 text-white backdrop-blur transition hover:bg-white/35"
@@ -239,7 +256,14 @@ function BookingModal({ item, onClose }: { item: BookingItem; onClose: () => voi
                 </motion.span>
                 <div>
                   <h4 className="font-display text-lg font-semibold leading-tight">You&apos;re going!</h4>
-                  <p className="text-xs text-slate-500">Here&apos;s your pass. Save it for the trip.</p>
+                  <p className="text-xs text-slate-500">
+                    Saved to{" "}
+                    {/* the modal lives in the root layout, so close it or it would follow us to /trips */}
+                    <Link href="/trips" onClick={onClose} className="font-semibold text-brand-700 underline-offset-2 hover:underline">
+                      My trips
+                    </Link>
+                    . Download the pass for the trip.
+                  </p>
                 </div>
               </div>
 
@@ -250,7 +274,7 @@ function BookingModal({ item, onClose }: { item: BookingItem; onClose: () => voi
                 animate={{ opacity: 1, y: 0, rotateX: 0 }}
                 transition={{ duration: 0.7, delay: 0.15, ease }}
               >
-                <BoardingPass item={item} travelers={perPerson ? travelers : item.travelers ?? travelers} date={date} reference={ref} total={subtotal + taxes} />
+                <BoardingPass item={item} travelers={passTravelers(item, travelers)} date={date} reference={ref} total={subtotal + taxes} />
               </motion.div>
 
               <div className="mt-5 flex gap-3">

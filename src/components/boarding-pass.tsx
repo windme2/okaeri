@@ -65,7 +65,7 @@ export function BoardingPass({
   const when = date ? DATE_FMT.format(fromISO(date)) : "Flexible";
 
   const fields: [string, string][] = [
-    ["Passengers", `${travelers}`],
+    [kind === "stay" ? "Guests" : isFlight ? "Passengers" : "Travelers", `${travelers}`],
     ["Date", when],
     ...(isFlight
       ? ([

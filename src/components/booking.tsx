@@ -24,7 +24,7 @@ export type BookingItem = {
   /** place ids for the route on the ticket */
   from?: string;
   to?: string;
-  /** ISO date picked in the search, used as the default departure */
+  /** ISO date picked in the search, used as the default booking date */
   date?: string;
   /** departure time for flights, e.g. "08:40" */
   time?: string;
@@ -68,19 +68,24 @@ export function bookingTotals(item: BookingItem, travelers: number, currency: Cu
   return { unit, subtotal, taxes, total: subtotal + taxes };
 }
 
-/** Travelers to print on the pass: a whole stay or rental keeps the party size from the search. */
-export const passTravelers = (item: BookingItem, travelers: number) => ((item.perPerson ?? true) ? travelers : (item.travelers ?? travelers));
-
 /** Label for the price line when it isn't multiplied by travelers. */
 const TOTAL_LABEL: Partial<Record<NonNullable<BookingItem["kind"]>, string>> = {
   plan: "Travel style add-on",
-  car: "Total for your rental",
-  stay: "Total for your stay",
+  car: "Rental subtotal",
+  stay: "Stay subtotal",
+};
+
+const DATE_LABEL: Partial<Record<NonNullable<BookingItem["kind"]>, string>> = {
+  car: "Pick-up date",
+  stay: "Check-in",
+  experience: "Experience date",
+  plan: "Start date",
 };
 
 function BookingModal({ item, onClose }: { item: BookingItem; onClose: () => void }) {
   const [travelers, setTravelers] = useState(item.travelers ?? 2);
   const perPerson = item.perPerson ?? true;
+  const partyLabel = item.kind === "stay" ? "guests" : "travelers";
   const [date, setDate] = useState(item.date ?? "");
   const [status, setStatus] = useState<"idle" | "loading" | "done">("idle");
   const [ref, setRef] = useState("");
@@ -159,29 +164,31 @@ function BookingModal({ item, onClose }: { item: BookingItem; onClose: () => voi
             >
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-2xl border border-brand-100 bg-mist px-4 py-3 transition focus-within:border-brand-400 focus-within:ring-4 focus-within:ring-brand-100">
-                  <span className="text-xs text-slate-500">Departure</span>
+                  <span className="text-xs text-slate-500">{DATE_LABEL[item.kind ?? "package"] ?? "Departure date"}</span>
                   <span className="relative mt-1 flex items-center justify-between gap-2">
                     <DatePicker value={date} onChange={setDate} placeholder="Pick a date" className="text-sm font-medium" />
                     <Calendar className="pointer-events-none size-4 shrink-0 text-brand-500" />
                   </span>
                 </div>
                 <div className="rounded-2xl border border-brand-100 bg-mist px-4 py-3">
-                  <span className="text-xs text-slate-500">Travelers</span>
+                  <span className="text-xs capitalize text-slate-500">{partyLabel}</span>
                   <div className="mt-1 flex items-center justify-between">
                     <button
                       onClick={() => setTravelers((t) => Math.max(1, t - 1))}
-                      className="grid size-6 place-items-center rounded-full bg-white text-brand-600 shadow-sm transition hover:bg-brand-50 active:scale-90"
-                      aria-label="Fewer travelers"
+                      disabled={status === "loading" || travelers === 1}
+                      className="grid size-6 place-items-center rounded-full bg-white text-brand-600 shadow-sm transition hover:bg-brand-50 active:scale-90 disabled:opacity-50"
+                      aria-label={`Fewer ${partyLabel}`}
                     >
                       <Minus className="size-3" />
                     </button>
-                    <motion.span key={travelers} initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="text-sm font-semibold tabular-nums">
+                    <motion.output aria-label={`Number of ${partyLabel}`} key={travelers} initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="text-sm font-semibold tabular-nums">
                       {travelers}
-                    </motion.span>
+                    </motion.output>
                     <button
                       onClick={() => setTravelers((t) => Math.min(9, t + 1))}
-                      className="grid size-6 place-items-center rounded-full bg-white text-brand-600 shadow-sm transition hover:bg-brand-50 active:scale-90"
-                      aria-label="More travelers"
+                      disabled={status === "loading" || travelers === 9}
+                      className="grid size-6 place-items-center rounded-full bg-white text-brand-600 shadow-sm transition hover:bg-brand-50 active:scale-90 disabled:opacity-50"
+                      aria-label={`More ${partyLabel}`}
                     >
                       <Plus className="size-3" />
                     </button>
@@ -274,7 +281,7 @@ function BookingModal({ item, onClose }: { item: BookingItem; onClose: () => voi
                 animate={{ opacity: 1, y: 0, rotateX: 0 }}
                 transition={{ duration: 0.7, delay: 0.15, ease }}
               >
-                <BoardingPass item={item} travelers={passTravelers(item, travelers)} date={date} reference={ref} total={subtotal + taxes} />
+                <BoardingPass item={item} travelers={travelers} date={date} reference={ref} total={subtotal + taxes} />
               </motion.div>
 
               <div className="mt-5 flex gap-3">

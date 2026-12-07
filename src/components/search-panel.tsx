@@ -289,18 +289,24 @@ export function SearchPanel() {
             type="submit"
             whileTap={{ scale: 0.97 }}
             disabled={searching}
-            className="flex h-14 items-center justify-center gap-2 rounded-2xl bg-brand-600 px-8 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700 disabled:cursor-wait lg:h-auto"
+            className="flex h-14 shrink-0 items-center justify-center gap-2 rounded-2xl bg-brand-600 px-8 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700 disabled:cursor-wait lg:h-auto"
           >
-            {searching ? (
-              <motion.span
-                className="size-5 rounded-full border-2 border-white/40 border-t-white"
-                animate={{ rotate: 360 }}
-                transition={{ repeat: Infinity, duration: 0.8, ease: "linear" }}
-              />
-            ) : (
-              <Search className="size-4" />
-            )}
-            Search
+            <span className="grid size-5 place-items-center">
+              {searching ? (
+                <motion.span
+                  className="size-5 rounded-full border-2 border-white/40 border-t-white"
+                  animate={{ rotate: 360 }}
+                  transition={{ repeat: Infinity, duration: 0.8, ease: "linear" }}
+                />
+              ) : (
+                <Search className="size-4" />
+              )}
+            </span>
+            {/* both labels share one grid cell, so the button keeps the longer one's width and the fields don't shift */}
+            <span className="grid text-left">
+              <span className={`col-start-1 row-start-1 ${searching ? "invisible" : ""}`}>Search</span>
+              <span className={`col-start-1 row-start-1 ${searching ? "" : "invisible"}`}>Searching…</span>
+            </span>
           </motion.button>
         </div>
 

@@ -25,7 +25,7 @@ export function Hero() {
 
   return (
     <section ref={ref} id="top" className="relative">
-      <div className="relative isolate min-h-svh overflow-hidden pb-56 sm:pb-48">
+      <div className="relative isolate flex min-h-svh flex-col overflow-hidden pb-56 sm:pb-48">
         {/* Background photo with parallax */}
         <motion.div className="absolute inset-0 -z-20" style={{ y: bgY, scale: bgScale }}>
           <Image
@@ -86,7 +86,7 @@ export function Hero() {
 
         {/* Copy */}
         <motion.div
-          className="mx-auto max-w-7xl px-6 pt-32 sm:pt-40"
+          className="mx-auto my-auto w-full max-w-7xl px-6 pt-32 sm:pt-36"
           style={{ y: textY, opacity: textOpacity }}
         >
           <h1 className="font-display font-bold uppercase leading-[0.95] text-white">

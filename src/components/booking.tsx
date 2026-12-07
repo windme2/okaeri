@@ -158,11 +158,12 @@ function BookingModal({ item, onClose }: { item: BookingItem; onClose: () => voi
           {status !== "done" ? (
             <motion.div
               key="form"
-              className="space-y-5 p-6"
+              className="space-y-6 p-6 sm:p-8"
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.3 }}
             >
-              <div className="grid grid-cols-2 gap-3">
+              {/* stacked, so the date calendar has the rows below it to open into without spilling past the modal */}
+              <div className="grid gap-3">
                 <div className="rounded-2xl border border-brand-100 bg-mist px-4 py-3 transition focus-within:border-brand-400 focus-within:ring-4 focus-within:ring-brand-100">
                   <span className="text-xs text-slate-500">{DATE_LABEL[item.kind ?? "package"] ?? "Departure date"}</span>
                   <span className="relative mt-1 flex items-center justify-between gap-2">
@@ -170,13 +171,13 @@ function BookingModal({ item, onClose }: { item: BookingItem; onClose: () => voi
                     <Calendar className="pointer-events-none size-4 shrink-0 text-brand-500" />
                   </span>
                 </div>
-                <div className="rounded-2xl border border-brand-100 bg-mist px-4 py-3">
-                  <span className="text-xs capitalize text-slate-500">{partyLabel}</span>
-                  <div className="mt-1 flex items-center justify-between">
+                <div className="flex items-center justify-between gap-4 rounded-2xl border border-brand-100 bg-mist px-4 py-3">
+                  <span className="text-sm capitalize text-slate-600">{partyLabel}</span>
+                  <div className="flex w-28 items-center justify-between">
                     <button
                       onClick={() => setTravelers((t) => Math.max(1, t - 1))}
                       disabled={status === "loading" || travelers === 1}
-                      className="grid size-6 place-items-center rounded-full bg-white text-brand-600 shadow-sm transition hover:bg-brand-50 active:scale-90 disabled:opacity-50"
+                      className="grid size-8 place-items-center rounded-full bg-white text-brand-600 shadow-sm transition hover:bg-brand-50 active:scale-90 disabled:opacity-50"
                       aria-label={`Fewer ${partyLabel}`}
                     >
                       <Minus className="size-3" />
@@ -187,7 +188,7 @@ function BookingModal({ item, onClose }: { item: BookingItem; onClose: () => voi
                     <button
                       onClick={() => setTravelers((t) => Math.min(9, t + 1))}
                       disabled={status === "loading" || travelers === 9}
-                      className="grid size-6 place-items-center rounded-full bg-white text-brand-600 shadow-sm transition hover:bg-brand-50 active:scale-90 disabled:opacity-50"
+                      className="grid size-8 place-items-center rounded-full bg-white text-brand-600 shadow-sm transition hover:bg-brand-50 active:scale-90 disabled:opacity-50"
                       aria-label={`More ${partyLabel}`}
                     >
                       <Plus className="size-3" />
@@ -196,7 +197,7 @@ function BookingModal({ item, onClose }: { item: BookingItem; onClose: () => voi
                 </div>
               </div>
 
-              <dl className="space-y-2 rounded-2xl bg-brand-50/60 p-4 text-sm">
+              <dl className="space-y-2.5 rounded-2xl bg-brand-50/60 p-4 text-sm sm:p-5">
                 <div className="flex justify-between text-slate-600">
                   <dt>
                     {perPerson ? (
@@ -228,7 +229,7 @@ function BookingModal({ item, onClose }: { item: BookingItem; onClose: () => voi
               <button
                 onClick={confirm}
                 disabled={status === "loading"}
-                className="relative flex h-12 w-full items-center justify-center overflow-hidden rounded-2xl bg-brand-600 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700 disabled:cursor-wait"
+                className="relative flex h-12 w-full items-center justify-center overflow-hidden rounded-2xl bg-brand-600 sm:h-14 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700 disabled:cursor-wait"
               >
                 {status === "loading" ? "Saving booking…" : "Confirm demo booking"}
               </button>

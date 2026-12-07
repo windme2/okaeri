@@ -218,7 +218,7 @@ function BookingModal({ item, onClose }: { item: BookingItem; onClose: () => voi
                   </dd>
                 </div>
                 <div className="flex justify-between border-t border-brand-100 pt-2 text-base font-semibold text-ink">
-                  <dt>Total</dt>
+                  <dt>Estimated total</dt>
                   <dd>
                     <Money local={subtotal + taxes} />
                   </dd>
@@ -230,18 +230,10 @@ function BookingModal({ item, onClose }: { item: BookingItem; onClose: () => voi
                 disabled={status === "loading"}
                 className="relative flex h-12 w-full items-center justify-center overflow-hidden rounded-2xl bg-brand-600 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700 disabled:cursor-wait"
               >
-                {status === "loading" ? (
-                  <motion.span
-                    className="size-5 rounded-full border-2 border-white/40 border-t-white"
-                    animate={{ rotate: 360 }}
-                    transition={{ repeat: Infinity, duration: 0.8, ease: "linear" }}
-                  />
-                ) : (
-                  "Confirm booking"
-                )}
+                {status === "loading" ? "Saving booking…" : "Confirm demo booking"}
               </button>
               <p className="flex items-center justify-center gap-1.5 text-xs text-slate-500">
-                <ShieldCheck className="size-3.5 text-brand-500" /> Free cancellation up to 14 days before departure
+                <ShieldCheck className="size-3.5 text-brand-500" /> This is a demo. No payment is taken.
               </p>
             </motion.div>
           ) : (
@@ -262,14 +254,14 @@ function BookingModal({ item, onClose }: { item: BookingItem; onClose: () => voi
                   <Check className="size-5" strokeWidth={3} />
                 </motion.span>
                 <div>
-                  <h4 className="font-display text-lg font-semibold leading-tight">You&apos;re going!</h4>
+                  <h4 className="font-display text-lg font-semibold leading-tight">Demo booking saved</h4>
                   <p className="text-xs text-slate-500">
                     Saved to{" "}
                     {/* the modal lives in the root layout, so close it or it would follow us to /trips */}
                     <Link href="/trips" onClick={onClose} className="font-semibold text-brand-700 underline-offset-2 hover:underline">
                       My trips
                     </Link>
-                    . Download the pass for the trip.
+                    {" "}on this device.
                   </p>
                 </div>
               </div>

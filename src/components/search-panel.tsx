@@ -32,12 +32,12 @@ type Field =
 const FIELDS: Record<SearchTab, Field[]> = {
   Flights: [
     { kind: "place", key: "from", label: "From", placeholder: "City or airport" },
-    { kind: "place", key: "to", label: "To", placeholder: "Where to?" },
+    { kind: "place", key: "to", label: "To", placeholder: "City or airport" },
     { kind: "range", start: "start", end: "end", label: "Travel dates", startLabel: "Depart", endLabel: "Return" },
     { kind: "select", key: "travelers", label: "Travelers", options: ["1 Adult", "2 Adults", "2 Adults, 1 Child", "Family (4)"], icon: Users },
   ],
   Hotels: [
-    { kind: "place", key: "city", label: "Destination", placeholder: "City or area" },
+    { kind: "place", key: "city", label: "Destination", placeholder: "City" },
     { kind: "range", start: "start", end: "end", label: "Stay dates", startLabel: "Check-in", endLabel: "Check-out" },
     { kind: "select", key: "guests", label: "Guests", options: ["1 Guest · 1 Room", "2 Guests · 1 Room", "4 Guests · 2 Rooms"], icon: Users },
   ],
@@ -618,7 +618,7 @@ function Results({
           Show {Math.min(more, PAGE)} more
         </button>
       )}
-      <p className="mt-3 text-[11px] text-slate-400">Demo results based on distance, dates and destination. Prices are not live.</p>
+      <p className="mt-3 text-xs text-slate-500">Sample offers and prices for this demo.</p>
     </div>
   );
 }

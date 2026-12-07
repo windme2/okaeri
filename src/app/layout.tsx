@@ -13,23 +13,24 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
 
-const description = "Hand-picked flights, stays and experiences to the world's most breathtaking places, in a single booking.";
+const description = "Compare sample flights, hotels, rental cars and experiences in the Okaeri travel booking demo.";
+const title = "Okaeri | Find your next getaway";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Okaeri | Travel around the world",
+  title,
   description,
   applicationName: "Okaeri",
   openGraph: {
     type: "website",
     siteName: "Okaeri",
-    title: "Okaeri | Travel around the world",
+    title,
     description,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Okaeri | Travel around the world",
+    title,
     description,
   },
 };

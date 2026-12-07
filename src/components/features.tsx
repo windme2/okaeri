@@ -1,13 +1,13 @@
 "use client";
 
 import { motion } from "motion/react";
-import { BadgePercent, Briefcase, Headphones, ShieldCheck } from "lucide-react";
+import { CalendarDays, Heart, SlidersHorizontal, Ticket } from "lucide-react";
 
 const ITEMS = [
-  { icon: BadgePercent, title: "Best price guarantee", text: "Find it cheaper elsewhere and we'll match it." },
-  { icon: ShieldCheck, title: "Secure booking", text: "Bank-grade encryption on every payment." },
-  { icon: Headphones, title: "24/7 human support", text: "Real travel experts, any time zone." },
-  { icon: Briefcase, title: "Tailor-made trips", text: "Itineraries shaped around you." },
+  { icon: SlidersHorizontal, title: "Compare offers", text: "Sort by price and filter by what matters to you." },
+  { icon: CalendarDays, title: "See the itinerary", text: "Check what each package includes, day by day." },
+  { icon: Heart, title: "Save your favorites", text: "Keep packages in your wishlist for later." },
+  { icon: Ticket, title: "Keep your passes", text: "Find saved bookings and download passes in My trips." },
 ];
 
 export function Features() {

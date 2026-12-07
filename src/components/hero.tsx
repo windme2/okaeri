@@ -97,9 +97,10 @@ export function Hero() {
                 animate={{ y: 0 }}
                 transition={{ duration: 1.1, delay: 0.1, ease }}
               >
-                Travel
+                Find your
               </motion.span>
             </span>
+            {" "}
             <span className="block overflow-hidden">
               <motion.span
                 className="mt-2 block text-3xl font-semibold tracking-wide sm:text-5xl lg:text-6xl"
@@ -107,7 +108,7 @@ export function Hero() {
                 animate={{ y: 0 }}
                 transition={{ duration: 1.1, delay: 0.25, ease }}
               >
-                around the world
+                next getaway
               </motion.span>
             </span>
           </h1>
@@ -118,7 +119,7 @@ export function Hero() {
             animate={{ opacity: 1, clipPath: "inset(0 0% 0 0)" }}
             transition={{ duration: 1.4, delay: 0.7, ease: "easeOut" }}
           >
-            Explore. Dream. Discover.
+            Every trip ends at home.
           </motion.p>
 
           <motion.p
@@ -127,8 +128,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.9, ease }}
           >
-            Hand-picked journeys to the world&apos;s most breathtaking places. Flights, stays and
-            experiences, carried by the wind in a single booking.
+            Flights, stays and experiences to the world&apos;s most breathtaking places, carried by the wind from first search to boarding pass.
           </motion.p>
 
           <motion.div

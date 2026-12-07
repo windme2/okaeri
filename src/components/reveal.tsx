@@ -23,16 +23,18 @@ export function SectionHeading({
   title,
   className = "",
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: React.ReactNode;
   className?: string;
 }) {
   return (
     <Reveal className={className}>
-      <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-brand-600">
-        <span className="h-px w-8 bg-brand-500" />
-        {eyebrow}
-      </p>
+      {eyebrow && (
+        <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-brand-600">
+          <span className="h-px w-8 bg-brand-500" />
+          {eyebrow}
+        </p>
+      )}
       <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-5xl">
         {title}
       </h2>

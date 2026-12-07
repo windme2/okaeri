@@ -2,18 +2,19 @@
 
 import Image from "next/image";
 import { AnimatePresence, animate, motion, useInView } from "motion/react";
-import { ChevronLeft, ChevronRight, Globe2, Headphones, Luggage, Quote, Star, Users } from "lucide-react";
+import { ChevronLeft, ChevronRight, Globe2, Luggage, Quote, Search, Star, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { TESTIMONIALS, img } from "@/lib/data";
+import { PACKAGES, PLANS, TESTIMONIALS, img } from "@/lib/data";
+import { PLACES } from "@/lib/places";
 
 const STATS = [
-  { icon: Globe2, value: 150, suffix: "+", label: "Destinations" },
-  { icon: Users, value: 10, suffix: "K+", label: "Happy travelers" },
-  { icon: Luggage, value: 500, suffix: "+", label: "Travel packages" },
-  { icon: Headphones, value: 24, suffix: "/7", label: "Support" },
+  { icon: Globe2, value: PLACES.length, label: "Searchable destinations" },
+  { icon: Search, value: 4, label: "Search categories" },
+  { icon: Luggage, value: PACKAGES.length, label: "Sample packages" },
+  { icon: Users, value: PLANS.length, label: "Travel styles" },
 ];
 
-function Counter({ to, suffix }: { to: number; suffix: string }) {
+function Counter({ to }: { to: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
@@ -23,14 +24,14 @@ function Counter({ to, suffix }: { to: number; suffix: string }) {
     const controls = animate(0, to, {
       duration: 2,
       ease: [0.16, 1, 0.3, 1],
-      onUpdate: (v) => (node.textContent = Math.round(v) + suffix),
+      onUpdate: (v) => (node.textContent = String(Math.round(v))),
     });
     return () => controls.stop();
-  }, [inView, to, suffix]);
+  }, [inView, to]);
 
   return (
     <span ref={ref} className="tabular-nums">
-      0{suffix}
+      0
     </span>
   );
 }
@@ -58,7 +59,7 @@ export function Stories() {
       <div className="mx-auto grid max-w-7xl overflow-hidden rounded-[40px] bg-brand-700 shadow-lift lg:grid-cols-[1.1fr_1fr]">
         {/* Stats */}
         <div className="relative grid grid-cols-2 gap-px bg-white/10">
-          {STATS.map(({ icon: Icon, value, suffix, label }, i) => (
+          {STATS.map(({ icon: Icon, value, label }, i) => (
             <motion.div
               key={label}
               initial={{ opacity: 0 }}
@@ -69,7 +70,7 @@ export function Stories() {
             >
               <Icon className="size-7 text-brand-200" strokeWidth={1.5} />
               <p className="font-display text-4xl font-bold sm:text-5xl">
-                <Counter to={value} suffix={suffix} />
+                <Counter to={value} />
               </p>
               <p className="text-sm text-brand-100">{label}</p>
             </motion.div>
@@ -80,7 +81,10 @@ export function Stories() {
         <div className="relative isolate flex min-h-[360px] flex-col justify-between overflow-hidden p-8 sm:p-12">
           <Image src={img("1488085061387-422e29b40080", 1200)} alt="" fill sizes="50vw" className="-z-20 object-cover" />
           <div className="absolute inset-0 -z-10 bg-linear-to-br from-brand-900/90 via-brand-800/80 to-brand-600/60" />
-          <Quote className="size-10 text-brand-200" />
+          <div className="flex items-center gap-3 text-brand-200">
+            <Quote className="size-10" />
+            <p className="text-sm font-semibold">Sample traveler stories</p>
+          </div>
 
           <div className="relative mt-6 flex-1">
             <AnimatePresence mode="wait" custom={dir}>

@@ -90,7 +90,7 @@ export function BoardingPass({
             </svg>
             <span className="font-display text-lg font-semibold tracking-tight">okaeri</span>
           </span>
-          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/70">{LABEL[kind]}</span>
+          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/70">Demo {LABEL[kind]}</span>
         </div>
 
         <div className="relative mt-6">
@@ -142,7 +142,7 @@ export function BoardingPass({
           <p className="mt-1 font-mono text-xs font-semibold tracking-[0.2em] text-ink">{reference}</p>
         </div>
         <div className="text-right">
-          <p className="text-[10px] uppercase tracking-wider text-slate-400">Total paid</p>
+          <p className="text-[10px] uppercase tracking-wider text-slate-500">Estimated total</p>
           <Money local={total} className="font-display text-xl font-bold text-brand-700" />
         </div>
       </div>

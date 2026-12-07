@@ -46,8 +46,8 @@ export function MyTrips() {
           <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">My trips</h1>
           <p className="mt-2 text-white/70">
             {hydrated && trips.length > 0
-              ? `${trips.length} booking${trips.length > 1 ? "s" : ""} saved on this device.`
-              : "Everything you book shows up here, with its pass ready to download."}
+              ? `${trips.length} demo booking${trips.length > 1 ? "s" : ""} saved on this device.`
+              : "View and download passes for demo bookings saved on this device."}
           </p>
         </div>
       </section>
@@ -57,7 +57,7 @@ export function MyTrips() {
           <div className="mt-10 rounded-3xl border border-dashed border-brand-200 bg-white px-6 py-14 text-center">
             <Luggage className="mx-auto size-10 text-brand-300" />
             <p className="mt-4 font-display text-xl font-semibold text-ink">No trips yet</p>
-            <p className="mt-1 text-sm text-slate-500">Search flights, stays, cars or experiences and book one to see it here.</p>
+            <p className="mt-1 text-sm text-slate-500">Try a booking to see it here.</p>
             <Link href="/#top" className="mt-6 inline-flex h-11 items-center rounded-full bg-brand-600 px-6 text-sm font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700">
               Find a trip
             </Link>
@@ -140,7 +140,7 @@ function TripCard({ trip, onCancel, past }: { trip: Trip; onCancel: () => void; 
         </div>
         <div className="shrink-0 text-right">
           <Money local={total} className="block font-display text-lg font-bold text-brand-700" />
-          <span className="text-[11px] text-slate-400">total paid</span>
+          <span className="text-[11px] text-slate-500">Estimated total</span>
         </div>
       </div>
 
@@ -157,9 +157,9 @@ function TripCard({ trip, onCancel, past }: { trip: Trip; onCancel: () => void; 
         <div className="ml-auto flex items-center gap-2">
           {confirming ? (
             <>
-              <span className="text-xs text-slate-500">Cancel this booking?</span>
+              <span className="text-xs text-slate-500">Remove this booking?</span>
               <button type="button" onClick={onCancel} className="rounded-full bg-rose-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-rose-700">
-                Yes, cancel
+                Remove
               </button>
               <button type="button" onClick={() => setConfirming(false)} className="rounded-full px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100">
                 Keep it
@@ -167,7 +167,7 @@ function TripCard({ trip, onCancel, past }: { trip: Trip; onCancel: () => void; 
             </>
           ) : (
             <button type="button" onClick={() => setConfirming(true)} className="rounded-full px-3 py-2 text-xs font-semibold text-slate-500 transition hover:bg-rose-50 hover:text-rose-600">
-              {past ? "Remove" : "Cancel booking"}
+              Remove booking
             </button>
           )}
         </div>

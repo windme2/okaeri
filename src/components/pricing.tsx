@@ -23,10 +23,9 @@ export function Pricing() {
 
         <div className="relative flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
           <div className="[&_h2]:text-white [&_p]:text-brand-100 [&_p_span]:bg-brand-200">
-            <SectionHeading eyebrow="Pricing details" title="Pick how you want to fly" />
+            <SectionHeading eyebrow="Demo pricing" title="Compare travel styles" />
             <p className="mt-4 max-w-md text-sm leading-relaxed">
-              Choose a travel style for any trip. It sets your flights, hotels and extras, and is added once per trip on top of
-              your package.
+              Preview travel add-ons and compare sample prices for one or two travelers.
             </p>
           </div>
           <button

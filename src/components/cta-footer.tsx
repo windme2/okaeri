@@ -32,10 +32,10 @@ export function CallToAction() {
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             className="font-display text-4xl font-semibold leading-tight text-white sm:text-5xl"
           >
-            The road is calling. <span className="font-script text-5xl font-normal text-brand-200 sm:text-6xl">Answer it.</span>
+            Try the newsletter signup
           </motion.h2>
           <p className="mt-4 text-white/80">
-            Join 40,000 wanderers getting secret fares and hidden-gem itineraries every Friday.
+            This form is part of the demo. No emails are sent.
           </p>
 
           <form
@@ -64,7 +64,7 @@ export function CallToAction() {
               <AnimatePresence mode="wait" initial={false}>
                 {sent ? (
                   <motion.span key="ok" initial={{ scale: 0 }} animate={{ scale: 1 }} className="flex items-center gap-1.5">
-                    <Check className="size-4" /> Subscribed
+                    <Check className="size-4" /> Demo complete
                   </motion.span>
                 ) : (
                   <motion.span key="go" exit={{ x: 30, y: -30, opacity: 0 }} className="flex items-center gap-1.5">
@@ -99,7 +99,7 @@ export function Footer() {
         <div className="col-span-2 md:col-span-1">
           <Logo />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-slate-500">
-            &ldquo;Welcome home&rdquo; is what greets you at every Japanese doorstep. We bring that warmth to every trip, taking care of flights, stays and the small details so wherever you land feels like home.
+            Okaeri means &ldquo;welcome home&rdquo; in Japanese. Explore the travel booking demo and keep your sample passes in My trips.
           </p>
         </div>
         <div>

@@ -1,20 +1,20 @@
 "use client";
 
 import { motion } from "motion/react";
-import { CreditCard, MapPin, PackageOpen, Plane } from "lucide-react";
+import { CheckCircle, MapPin, PackageOpen, Ticket } from "lucide-react";
 import { SectionHeading } from "./reveal";
 
 const STEPS = [
-  { icon: MapPin, title: "Choose destination", text: "Pick the place you've been dreaming about." },
-  { icon: PackageOpen, title: "Select a package", text: "Compare curated plans built for you." },
-  { icon: CreditCard, title: "Make payment", text: "Secure checkout, pay in installments." },
-  { icon: Plane, title: "Enjoy your trip", text: "Pack your bags and make memories." },
+  { icon: MapPin, title: "Search a destination", text: "Choose where to go and add dates if you have them." },
+  { icon: PackageOpen, title: "Compare options", text: "Filter search results or open a package to see its itinerary." },
+  { icon: CheckCircle, title: "Confirm a demo booking", text: "Review the details and estimated total. No payment is taken." },
+  { icon: Ticket, title: "Download your pass", text: "Save a PNG now or find it later in My trips." },
 ];
 
 export function HowToBook() {
   return (
     <section id="how" className="mx-auto max-w-7xl scroll-mt-24 px-6 pt-28">
-      <SectionHeading eyebrow="How to book" title="Four steps to take off" className="text-center [&_p]:justify-center" />
+      <SectionHeading title="How the demo works" className="text-center" />
 
       <div className="relative mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {STEPS.map(({ icon: Icon, title, text }, i) => (

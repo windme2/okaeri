@@ -104,15 +104,17 @@ const SORTS: Record<SearchTab, { key: SortKey; label: string }[]> = {
 };
 
 function buildQuery(tab: SearchTab, v: Record<string, string>): SearchQuery {
+  const start = v.start || undefined;
+  const end = v.end || undefined;
   switch (tab) {
     case "Flights":
-      return { tab, from: v.from, to: v.to, start: v.start, end: v.end, option: v.travelers };
+      return { tab, from: v.from, to: v.to, start, end, option: v.travelers };
     case "Hotels":
-      return { tab, place: v.city, start: v.start, end: v.end, option: v.guests };
+      return { tab, place: v.city, start, end, option: v.guests };
     case "Cars":
-      return { tab, place: v.pickup, dropoff: v.dropoff, start: v.start, end: v.end, option: v.car };
+      return { tab, place: v.pickup, dropoff: v.dropoff || undefined, start, end, option: v.car };
     case "Experiences":
-      return { tab, place: v.where, start: v.start, option: v.type };
+      return { tab, place: v.where, start, option: v.type };
   }
 }
 
@@ -121,7 +123,8 @@ const partySize = (s = "") => (s.match(/\d+/g) ?? ["1"]).map(Number).reduce((a, 
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-type Outcome = { tab: SearchTab; query: SearchQuery; result: SearchResult } | { error: string };
+type SearchSuccess = { query: SearchQuery; result: SearchResult; travelers: number };
+type Outcome = SearchSuccess | { error: string };
 
 export function SearchPanel() {
   const [tab, setTab] = useState<SearchTab>("Flights");
@@ -132,6 +135,8 @@ export function SearchPanel() {
   const [sort, setSort] = useState<SortKey>("best");
 
   const recent = useRecentSearches();
+  const pendingSearch = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(pendingSearch.current), []);
 
   const set = (k: string, v: string) =>
     setValues((p) => {
@@ -148,19 +153,23 @@ export function SearchPanel() {
 
   const rootRef = useRef<HTMLDivElement>(null);
 
-  const runSearch = (t: SearchTab, v: Record<string, string>) => {
+  const runSearch = (t: SearchTab, v: Record<string, string>, savedTravelers?: number) => {
+    clearTimeout(pendingSearch.current);
     const query = buildQuery(t, v);
     const result = findDeals(query);
+    // The hotel option lists guests first and rooms second.
+    const travelers = t === "Hotels" ? Number.parseInt(v.guests, 10) || 1 : savedTravelers ?? partySize(v.travelers);
+    setOutcome(null);
     setSearching(true);
-    setTimeout(() => {
+    pendingSearch.current = setTimeout(() => {
       setSearching(false);
       setSort("best");
-      setOutcome(typeof result === "string" ? { error: result } : { tab: t, query, result });
+      setOutcome(typeof result === "string" ? { error: result } : { query, result, travelers });
+      if (typeof result !== "string") {
+        const saved = Object.fromEntries(keysOf(t).flatMap((k) => (v[k] ? [[k, v[k]]] : [])));
+        recent.add({ tab: t, values: saved, label: result.summary, travelers });
+      }
     }, 700);
-    if (typeof result !== "string") {
-      const saved = Object.fromEntries(keysOf(t).flatMap((k) => (v[k] ? [[k, v[k]]] : [])));
-      recent.add({ tab: t, values: saved, label: result.summary });
-    }
   };
 
   const search = (e: React.FormEvent) => {
@@ -169,13 +178,20 @@ export function SearchPanel() {
   };
 
   /** Fill in the form and search: used by recent searches and by other sections (the destinations map). */
-  const fillAndSearch = (t: SearchTab, v: Record<string, string>) => {
+  const fillAndSearch = (t: SearchTab, v: Record<string, string>, travelers?: number) => {
     const key = DEST_KEYS.find((k) => v[k]);
     const next = key ? followDestination({ ...values, ...v }, key) : { ...values, ...v };
     setValues(next);
     setTab(t);
-    runSearch(t, next);
+    runSearch(t, next, travelers);
     setSwapTurns((n) => n + 2); // remount place inputs so their text matches; even count keeps the swap icon still
+  };
+
+  const replaySearch = (entry: RecentSearch) => {
+    const restored = Object.fromEntries(keysOf(entry.tab).map((key) => [key, entry.values[key] ?? ""]));
+    // Experiences stores one date. Keep a shared end date only if it still follows it.
+    if (entry.tab === "Experiences" && (!restored.start || values.end <= restored.start)) restored.end = "";
+    fillAndSearch(entry.tab, restored, entry.travelers);
   };
 
   const latest = useRef(fillAndSearch);
@@ -210,6 +226,9 @@ export function SearchPanel() {
               key={id}
               type="button"
               onClick={() => {
+                if (id === tab) return;
+                clearTimeout(pendingSearch.current);
+                setSearching(false);
                 setTab(id);
                 setOutcome(null);
               }}
@@ -295,7 +314,7 @@ export function SearchPanel() {
               transition={{ duration: 0.35, ease }}
               className="overflow-hidden"
             >
-              <RecentSearches list={recent.list} onPick={(r) => fillAndSearch(r.tab, r.values)} onRemove={recent.remove} onClear={recent.clear} />
+              <RecentSearches list={recent.list} onPick={replaySearch} onRemove={recent.remove} onClear={recent.clear} />
             </motion.div>
           )}
           {outcome && (
@@ -310,7 +329,7 @@ export function SearchPanel() {
               {"error" in outcome ? (
                 <p className="mt-4 rounded-2xl bg-rose-50 px-4 py-3 text-sm text-rose-700">{outcome.error}</p>
               ) : (
-                <Results outcome={outcome} sort={sort} setSort={setSort} travelers={partySize(values.travelers)} onClose={() => setOutcome(null)} />
+                <Results outcome={outcome} sort={sort} setSort={setSort} onClose={() => setOutcome(null)} />
               )}
             </motion.div>
           )}
@@ -447,16 +466,15 @@ function Results({
   outcome,
   sort,
   setSort,
-  travelers,
   onClose,
 }: {
-  outcome: { tab: SearchTab; query: SearchQuery; result: SearchResult };
+  outcome: SearchSuccess;
   sort: SortKey;
   setSort: (s: SortKey) => void;
-  travelers: number;
   onClose: () => void;
 }) {
-  const { tab, result } = outcome;
+  const { query, result, travelers } = outcome;
+  const { tab } = query;
   const noun = { Flights: "flights", Hotels: "stays", Cars: "cars", Experiences: "experiences" }[tab];
 
   // filters reset with every new search: the parent remounts this per query

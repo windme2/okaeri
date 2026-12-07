@@ -114,6 +114,8 @@ export function useWishlist() {
 export type RecentSearch = {
   tab: "Flights" | "Hotels" | "Cars" | "Experiences";
   values: Record<string, string>;
+  /** Party size at the time of the search, including tabs without a party-size field. */
+  travelers?: number;
   /** e.g. "Bangkok to Tokyo" */
   label: string;
 };

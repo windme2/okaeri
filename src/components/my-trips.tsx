@@ -7,7 +7,7 @@ import { BedDouble, Car, ChevronDown, Luggage, Package, Plane, Ticket } from "lu
 import { useRef, useState, useSyncExternalStore } from "react";
 import { IMAGES, img } from "@/lib/data";
 import { BoardingPass, DownloadButton, useDownloadImage } from "./boarding-pass";
-import { bookingTotals, passTravelers, type BookingItem } from "./booking";
+import { bookingTotals, type BookingItem } from "./booking";
 import { fromISO, toISO } from "./date-picker";
 import { Money, useCurrency, useTrips, type Trip } from "./prefs";
 
@@ -112,6 +112,7 @@ function TripGroup({ title, trips, onCancel }: { title: string; trips: Trip[]; o
 function TripCard({ trip, onCancel, past }: { trip: Trip; onCancel: () => void; past: boolean }) {
   const { item, reference, travelers, date } = trip;
   const kind = KIND[item.kind ?? "package"];
+  const partyLabel = item.kind === "stay" ? "guest" : "traveler";
   const [currency] = useCurrency();
   const { total } = bookingTotals(item, travelers, currency);
   const [open, setOpen] = useState(false);
@@ -134,7 +135,7 @@ function TripCard({ trip, onCancel, past }: { trip: Trip; onCancel: () => void; 
           <p className="mt-1 truncate font-display text-lg font-semibold text-ink">{item.title}</p>
           <p className="truncate text-sm text-slate-500">{item.subtitle}</p>
           <p className="mt-2 text-sm text-slate-600">
-            {date ? DATE_FMT.format(fromISO(date)) : "Flexible date"} · {passTravelers(item, travelers)} traveler{passTravelers(item, travelers) > 1 && "s"}
+            {date ? DATE_FMT.format(fromISO(date)) : "Flexible date"} · {travelers} {partyLabel}{travelers !== 1 && "s"}
           </p>
         </div>
         <div className="shrink-0 text-right">
@@ -183,7 +184,7 @@ function TripCard({ trip, onCancel, past }: { trip: Trip; onCancel: () => void; 
           >
             <div className="mx-auto max-w-lg px-4 pb-5 sm:px-5">
               <div ref={passRef} className="bg-white p-1">
-                <BoardingPass item={item} travelers={passTravelers(item, travelers)} date={date} reference={reference} total={total} />
+                <BoardingPass item={item} travelers={travelers} date={date} reference={reference} total={total} />
               </div>
               <div className="mt-4 flex">
                 <DownloadButton busy={busy} onClick={() => download(passRef.current, `okaeri-pass-${reference}.png`)} />

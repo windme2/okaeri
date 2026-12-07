@@ -7,7 +7,7 @@ import { getPlace, searchPlaces } from "@/lib/places";
 import { popoverMotion, popoverPanel, usePopover } from "./popover";
 
 const inputClass =
-  "w-full bg-transparent text-sm font-semibold text-ink outline-none placeholder:font-normal placeholder:text-slate-400";
+  "min-w-0 w-full bg-transparent text-base font-semibold text-ink outline-none placeholder:font-normal placeholder:text-slate-400 sm:text-sm";
 
 /**
  * City autocomplete. `value` is a place id. Remount with `key={value}` when the id changes
@@ -50,7 +50,7 @@ export function PlaceInput({
   };
 
   return (
-    <div ref={rootRef} className="relative flex w-full items-center gap-2">
+    <div ref={rootRef} className="flex w-full items-center gap-2 md:relative">
       <MapPin className="size-4 shrink-0 text-brand-500" />
       <input
         value={query}
@@ -76,7 +76,7 @@ export function PlaceInput({
 
       <AnimatePresence>
         {open && (
-          <motion.ul id={listId} role="listbox" {...popoverMotion} className={`${popoverPanel} -left-6 w-72`}>
+          <motion.ul id={listId} role="listbox" {...popoverMotion} className={`${popoverPanel} w-full max-w-72 md:-left-6 md:w-72`}>
             {options.length === 0 && <li className="px-3 py-3 text-sm text-slate-500">No matching city yet. Try another one.</li>}
             {options.map((p, i) => (
               <li key={p.id} role="option" aria-selected={p.id === value}>

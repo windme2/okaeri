@@ -102,7 +102,7 @@ function Calendar({
                 onMouseEnter={() => onHover?.(d)}
                 aria-pressed={selected}
                 aria-label={LABEL_FMT.format(d)}
-                className={`relative grid size-9 place-items-center rounded-full tabular-nums transition ${
+                className={`relative grid h-9 w-full max-w-9 place-items-center rounded-full tabular-nums transition ${
                   selected
                     ? "bg-brand-600 font-semibold text-white"
                     : past
@@ -141,7 +141,7 @@ export function DatePicker({ value, onChange, placeholder = "Add date", classNam
   };
 
   return (
-    <div ref={rootRef} className="relative w-full">
+    <div ref={rootRef} className="w-full sm:relative">
       <button
         type="button"
         onClick={toggle}
@@ -153,7 +153,7 @@ export function DatePicker({ value, onChange, placeholder = "Add date", classNam
       </button>
       <AnimatePresence>
         {open && today && (
-          <motion.div role="dialog" aria-label="Choose date" {...panelMotion} className={`${panelClass} w-72`}>
+          <motion.div role="dialog" aria-label="Choose date" {...panelMotion} className={`${panelClass} w-72 max-sm:max-w-[calc(100vw-4rem)]`}>
             <Calendar
               today={today}
               initialMonth={monthOf(selected ?? today)}
@@ -220,7 +220,7 @@ export function DateRangePicker({ value, onChange, startLabel = "Start", endLabe
   const label = start ? `${SHORT_FMT.format(start)} to ${end ? SHORT_FMT.format(end) : "?"}` : null;
 
   return (
-    <div ref={rootRef} className="relative w-full">
+    <div ref={rootRef} className="w-full md:relative">
       <button
         type="button"
         onClick={toggle}
@@ -236,7 +236,7 @@ export function DateRangePicker({ value, onChange, startLabel = "Start", endLabe
             role="dialog"
             aria-label={`Choose ${startLabel.toLowerCase()} and ${endLabel.toLowerCase()} dates`}
             {...panelMotion}
-            className={`${panelClass} w-80`}
+            className={`${panelClass} w-full max-w-80 md:w-80`}
           >
             <div className="mb-4 grid grid-cols-2 gap-2 text-xs">
               {(["start", "end"] as const).map((k) => {

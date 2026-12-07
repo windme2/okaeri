@@ -93,7 +93,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto mt-2 max-w-7xl overflow-hidden rounded-2xl bg-white/95 p-2 shadow-lift backdrop-blur-xl lg:hidden"
+            className="mx-auto mt-2 max-h-[calc(100dvh-6.25rem)] max-w-7xl overflow-y-auto overscroll-contain rounded-2xl bg-white/95 p-2 shadow-lift backdrop-blur-xl lg:hidden"
           >
             {LINKS.map((l, i) => (
               <motion.li key={l.label} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i }}>

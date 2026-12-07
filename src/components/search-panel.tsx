@@ -208,6 +208,7 @@ export function SearchPanel() {
   );
 
   const fields = FIELDS[tab];
+  const rangeWidth = tab === "Flights" ? "lg:flex-[1.1]" : "lg:flex-[1.3]";
 
   return (
     <motion.div
@@ -217,10 +218,8 @@ export function SearchPanel() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1, delay: 1.1, ease }}
     >
-      {/* Tabs */}
-      {/* phones: four equal tabs with the icon above the label so they fit without scrolling */}
-      <div className="flex w-full sm:w-fit">
-        <div className="grid w-full grid-cols-4 gap-1 rounded-t-3xl bg-white/80 p-2 pb-0 backdrop-blur-xl sm:flex sm:w-auto">
+      <div className="w-full sm:w-fit">
+        <div className="grid grid-cols-4 gap-0.5 rounded-t-3xl bg-white/80 px-1 pt-2 backdrop-blur-xl min-[360px]:gap-1 min-[360px]:px-2 sm:flex">
           {TABS.map(({ id, icon: Icon }) => (
             <button
               key={id}
@@ -232,7 +231,8 @@ export function SearchPanel() {
                 setTab(id);
                 setOutcome(null);
               }}
-              className={`relative flex flex-col items-center gap-1 rounded-t-2xl px-1 py-2.5 text-[11px] font-semibold transition-colors sm:flex-row sm:gap-2 sm:px-6 sm:py-3 sm:text-sm ${
+              aria-pressed={tab === id}
+              className={`relative flex flex-col items-center gap-1 rounded-t-2xl py-2.5 text-[11px] font-semibold transition-colors min-[360px]:px-1 sm:flex-row sm:gap-2 sm:px-6 sm:py-3 sm:text-sm ${
                 tab === id ? "text-brand-700" : "text-slate-500 hover:text-ink"
               }`}
             >
@@ -243,7 +243,7 @@ export function SearchPanel() {
                   transition={{ type: "spring", stiffness: 380, damping: 34 }}
                 />
               )}
-              <Icon className="relative size-4" />
+              <Icon aria-hidden className="relative size-4" />
               <span className="relative">{id}</span>
             </button>
           ))}
@@ -264,7 +264,7 @@ export function SearchPanel() {
                 className="grid gap-3 md:grid-cols-2 lg:flex lg:items-stretch"
               >
                 {fields.map((f, i) => (
-                  <div key={f.kind === "range" ? f.start : f.key} className={`relative ${f.kind === "range" ? "lg:flex-[1.3]" : "lg:flex-1"}`}>
+                  <div key={f.kind === "range" ? f.start : f.key} className={`relative min-w-0 ${f.kind === "range" ? rangeWidth : "lg:flex-1"}`}>
                     <FieldBox field={f} values={values} set={set} swapTurns={swapTurns} />
                     {tab === "Flights" && i === 0 && (
                       <motion.button
@@ -274,7 +274,7 @@ export function SearchPanel() {
                         transition={{ type: "spring", stiffness: 260, damping: 18 }}
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
-                        className="absolute -bottom-5 left-1/2 z-10 grid size-9 -translate-x-1/2 place-items-center rounded-full bg-white text-brand-600 shadow-md ring-1 ring-brand-100 md:bottom-auto md:left-auto md:-right-5 md:top-1/2 md:-translate-y-1/2 md:translate-x-0"
+                        className="absolute -bottom-5 left-1/2 z-10 grid size-9 -translate-x-1/2 place-items-center rounded-full bg-white text-brand-600 shadow-md ring-1 ring-brand-100 md:bottom-auto md:left-full md:top-1/2 md:ml-1.5 md:-translate-y-1/2"
                         aria-label="Swap origin and destination"
                       >
                         <ArrowLeftRight className="size-4" />
@@ -354,9 +354,11 @@ function FieldBox({
     "group flex h-full flex-col justify-center rounded-2xl border border-slate-200/80 bg-mist/60 px-4 py-3 transition hover:border-brand-200 focus-within:border-brand-400 focus-within:bg-white focus-within:ring-4 focus-within:ring-brand-100";
   const label = <span className="text-xs font-medium text-slate-500">{field.label}</span>;
   const text = "text-sm font-semibold text-ink";
+  const origin = field.kind === "place" && field.key === "from";
+  const destination = field.kind === "place" && field.key === "to";
 
   return (
-    <div className={box}>
+    <div className={`${box} ${origin ? "md:pr-6" : ""} ${destination ? "md:pl-6" : ""}`}>
       {label}
       <div className="mt-1 flex items-center gap-2">
         {field.kind === "place" && (
@@ -447,7 +449,7 @@ function RecentSearches({
           );
         })}
       </ul>
-      <button type="button" onClick={onClear} className="shrink-0 text-xs font-semibold text-slate-500 transition hover:text-brand-700">
+      <button type="button" onClick={onClear} aria-label="Clear recent searches" className="shrink-0 text-xs font-semibold text-slate-500 transition hover:text-brand-700">
         Clear
       </button>
     </div>

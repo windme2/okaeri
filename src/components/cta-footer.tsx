@@ -43,21 +43,23 @@ export function CallToAction() {
               e.preventDefault();
               if (email) setSent(true);
             }}
-            className="mt-8 flex max-w-md items-center gap-2 rounded-full bg-white/95 p-1.5 shadow-2xl backdrop-blur"
+            className="mt-8 flex max-w-md flex-col gap-2 rounded-3xl bg-white/95 p-1.5 shadow-2xl backdrop-blur min-[480px]:flex-row min-[480px]:items-center min-[480px]:rounded-full"
           >
-            <Mail className="ml-3 size-5 shrink-0 text-brand-500" />
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              aria-label="Email address"
-              className="min-w-0 flex-1 bg-transparent px-1 text-sm text-ink outline-none placeholder:text-slate-400"
-            />
+            <div className="flex min-w-0 flex-1 items-center gap-2 pl-3">
+              <Mail className="size-5 shrink-0 text-brand-500" />
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                aria-label="Email address"
+                className="min-w-0 flex-1 bg-transparent px-1 py-2 text-base text-ink outline-none placeholder:text-slate-400 sm:text-sm"
+              />
+            </div>
             <motion.button
               whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
+              className="flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {sent ? (

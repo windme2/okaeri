@@ -42,7 +42,7 @@ export function Hero() {
 
         {/* Flight path + plane */}
         <motion.div
-          className="pointer-events-none absolute right-[6%] top-[12%] hidden w-[22vw] max-w-[330px] md:block"
+          className="pointer-events-none absolute right-[7%] top-[12%] hidden w-[20vw] max-w-[300px] md:block"
           style={{ x: planeX, y: planeY }}
         >
           <motion.div
@@ -55,7 +55,7 @@ export function Hero() {
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               className="relative"
             >
-              <svg viewBox="0 0 600 340" className="absolute left-[-86.08%] top-[42.23%] w-[170%] overflow-visible" fill="none">
+              <svg viewBox="0 0 600 340" className="absolute left-[-86.08%] top-[42.23%] w-[170%] overflow-visible" fill="none" aria-hidden>
                 <defs>
                   <mask id="trail-mask" maskUnits="userSpaceOnUse">
                     <motion.path
@@ -73,7 +73,7 @@ export function Hero() {
                   d={TRAIL}
                   mask="url(#trail-mask)"
                   stroke="white"
-                  strokeOpacity="0.85"
+                  strokeOpacity="0.68"
                   strokeWidth="2.5"
                   strokeDasharray="8 10"
                   strokeLinecap="round"
@@ -89,10 +89,10 @@ export function Hero() {
           className="mx-auto max-w-7xl px-6 pt-32 sm:pt-40"
           style={{ y: textY, opacity: textOpacity }}
         >
-          <h1 className="font-display font-bold uppercase leading-[0.85] text-white">
+          <h1 className="font-display font-bold uppercase leading-[0.95] text-white">
             <span className="block overflow-hidden">
               <motion.span
-                className="block text-[19vw] tracking-tight sm:text-8xl lg:text-[8.5rem]"
+                className="block text-[13vw] tracking-tight sm:text-7xl lg:text-[clamp(5rem,9vw,8.5rem)]"
                 initial={{ y: "105%" }}
                 animate={{ y: 0 }}
                 transition={{ duration: 1.1, delay: 0.1, ease }}

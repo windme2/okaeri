@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { Check, ChevronDown, MapPin } from "lucide-react";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { getPlace, searchPlaces } from "@/lib/places";
 import { popoverMotion, popoverPanel, usePopover } from "./popover";
 
@@ -30,6 +30,11 @@ export function PlaceInput({
   const typed = current && query === current.city ? "" : query;
   const options = searchPlaces(typed);
 
+  // keep the highlighted option in view when arrowing through the scrolling list
+  useEffect(() => {
+    if (open) document.getElementById(`${listId}-${active}`)?.scrollIntoView({ block: "nearest" });
+  }, [open, active, listId]);
+
   const choose = (id: string) => {
     const p = getPlace(id)!;
     setQuery(p.city);
@@ -45,7 +50,7 @@ export function PlaceInput({
       setActive((i) => (n ? (i + (e.key === "ArrowDown" ? 1 : -1) + n) % n : 0));
     } else if (e.key === "Enter" && open && options[active]) {
       e.preventDefault();
-      choose(options[active].id);
+      choose(options[active].place.id);
     }
   };
 
@@ -71,15 +76,16 @@ export function PlaceInput({
         aria-expanded={open}
         aria-controls={listId}
         aria-autocomplete="list"
+        aria-activedescendant={open && options[active] ? `${listId}-${active}` : undefined}
       />
       {current && <span className="shrink-0 text-[11px] font-semibold tracking-wider text-slate-400">{current.code}</span>}
 
       <AnimatePresence>
         {open && (
-          <motion.ul id={listId} role="listbox" {...popoverMotion} className={`${popoverPanel} w-full max-w-72 md:-left-6 md:w-72`}>
+          <motion.ul id={listId} role="listbox" {...popoverMotion} className={`${popoverPanel} max-h-80 w-full max-w-72 overflow-y-auto overscroll-contain md:-left-6 md:w-72`}>
             {options.length === 0 && <li className="px-3 py-3 text-sm text-slate-500">No matching city yet. Try another one.</li>}
-            {options.map((p, i) => (
-              <li key={p.id} role="option" aria-selected={p.id === value}>
+            {options.map(({ place: p, hint }, i) => (
+              <li key={p.id} id={`${listId}-${i}`} role="option" aria-selected={p.id === value}>
                 <button
                   type="button"
                   onMouseEnter={() => setActive(i)}
@@ -93,7 +99,7 @@ export function PlaceInput({
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold">{p.city}</span>
-                    <span className="block truncate text-xs text-slate-500">{p.country}</span>
+                    <span className="block truncate text-xs text-slate-500">{hint}</span>
                   </span>
                   <span className="text-[11px] font-semibold tracking-wider text-slate-400">{p.code}</span>
                 </button>

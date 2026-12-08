@@ -15,7 +15,7 @@ Okaeri (おかえり) is what you hear when you come home in Japan: "welcome bac
 ## Features
 
 - A paper plane, drawn from the same shape as the logo, flies in along a dashed trail and drifts with the scroll.
-- Search on four tabs: Flights, Hotels, Cars and Experiences. Cities autocomplete as you type, dates are picked as a range in one calendar, and the travelers list opens below the field.
+- Search on four tabs: Flights, Hotels, Cars and Experiences. Cities autocomplete as you type, and the towns and package names on the cards find their airport too ("Oia" gives Santorini, "Sakura" gives Tokyo). Dates are picked as a range in one calendar, and the travelers list opens below the field.
 - Results appear right under the search, sortable by best, cheapest and fastest (or top rated). Each one can be booked straight away.
 - Recent searches can be rerun with the original search fields. Results can be filtered by price, flight stops or hotel cancellation.
 - Package cards filter by Beach, Mountain and Culture, and swipe sideways on phones. Tapping a card opens a side panel with the day-by-day plan and what's included.

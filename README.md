@@ -6,17 +6,21 @@ Okaeri (おかえり) is what you hear when you come home in Japan: "welcome bac
 
 ![Hero](docs/hero.jpg)
 
-| Search results | Package details | Boarding pass |
-| --- | --- | --- |
+| Search results                            | Package details                               | Boarding pass                                          |
+| ----------------------------------------- | --------------------------------------------- | ------------------------------------------------------ |
 | ![Flight search results](docs/search.jpg) | ![Package day-by-day panel](docs/package.jpg) | ![Boarding pass after booking](docs/boarding-pass.jpg) |
+
+![My trips](docs/my-trips.jpg)
 
 ## Features
 
 - A paper plane, drawn from the same shape as the logo, flies in along a dashed trail and drifts with the scroll.
 - Search on four tabs: Flights, Hotels, Cars and Experiences. Cities autocomplete as you type, dates are picked as a range in one calendar, and the travelers list opens below the field.
 - Results appear right under the search, sortable by best, cheapest and fastest (or top rated). Each one can be booked straight away.
+- Recent searches can be rerun with the original search fields. Results can be filtered by price, flight stops or hotel cancellation.
 - Package cards filter by Beach, Mountain and Culture, and swipe sideways on phones. Tapping a card opens a side panel with the day-by-day plan and what's included.
 - Booking ends with a boarding pass: route, seat, gate, a barcode and the booking reference. It downloads as a PNG.
+- My trips lists demo bookings saved on the current device, with options to view, download or remove them.
 - A wishlist with a counter in the navbar, and a USD / THB switch where every price counts up to the new amount. Both are remembered between visits.
 - Destination cards search flights from Bangkok to that city.
 - Pricing plans with a couple-pricing toggle.
@@ -26,7 +30,7 @@ Okaeri (おかえり) is what you hear when you come home in Japan: "welcome bac
 
 ## Stack
 
-Next.js 16 (App Router, Turbopack, Cache Components), React 19, TypeScript, Tailwind CSS v4 and Motion for the animation. Icons from Lucide, `html-to-image` for the boarding pass download. Photos come from Unsplash.
+Next.js 16 (App Router, Turbopack, Cache Components), React 19, TypeScript, Tailwind CSS v4 and Motion for the animation. Icons from Lucide, `html-to-image` for the boarding pass download. Photos come from Unsplash, except the My trips header (`public/images/my-trips-airport.webp`), which is AI-generated.
 
 ## Running it
 
@@ -41,8 +45,8 @@ pnpm dev
 
 There's nothing to configure for local use. One optional variable:
 
-| Variable | What it's for |
-| --- | --- |
+| Variable               | What it's for                                                                                                                                                  |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL` | Optional. The absolute URL used for share images. On Vercel the production URL is picked up automatically; elsewhere it falls back to `http://localhost:3000`. |
 
 ## Notes
@@ -59,8 +63,9 @@ Overlays share one counted scroll lock. Going from the package panel straight in
 
 ## Where things are
 
-- `src/app/`: the page, layout, `icon.svg`, `apple-icon.tsx` and `opengraph-image.tsx`
-- `src/components/`: one file per section (`hero`, `search-panel`, `packages`, `destinations`, `pricing`, `how-to-book`, `stories`, `cta-footer`) plus the pieces they share: `booking` (the modal), `boarding-pass`, `package-drawer`, `date-picker`, `fields` (city autocomplete and dropdown), `popover`, `prefs` (currency and wishlist) and `paper-plane` (the plane and the logo)
+- `src/app/`: the home page, `trips/` (My trips), layout, `icon.svg`, `apple-icon.tsx` and `opengraph-image.tsx`
+- `src/components/`: one file per section (`navbar`, `hero`, `search-panel`, `features`, `packages`, `destinations`, `pricing`, `how-to-book`, `stories`, `cta-footer`), `my-trips` for the `/trips` page, plus the pieces they share: `nav-extras` (the currency switch, wishlist and My trips buttons in the navbar), `reveal` (scroll-in animation and section headings), `booking` (the modal), `boarding-pass`, `package-drawer`, `date-picker`, `fields` (city autocomplete and dropdown), `popover`, `prefs` (currency, wishlist and saved trips) and `paper-plane` (the plane and the logo)
+- `public/images/`: local images (the My trips header)
 - `src/lib/data.ts`: packages, destinations, pricing plans and testimonials
 - `src/lib/places.ts`: the cities you can search, with airport codes and coordinates
 - `src/lib/itineraries.ts`: the day-by-day plan and inclusions for each package

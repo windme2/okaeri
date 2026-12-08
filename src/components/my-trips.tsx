@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { BedDouble, Car, ChevronDown, Luggage, Package, Plane, Ticket } from "lucide-react";
 import { useRef, useState, useSyncExternalStore } from "react";
-import { IMAGES, img } from "@/lib/data";
+import { img } from "@/lib/data";
 import { BoardingPass, DownloadButton, useDownloadImage } from "./boarding-pass";
 import { bookingTotals, type BookingItem } from "./booking";
 import { fromISO, toISO } from "./date-picker";
@@ -37,10 +37,9 @@ export function MyTrips() {
 
   return (
     <main className="min-h-dvh pb-24">
-      <section className="relative overflow-hidden px-6 pb-24 pt-36 text-white">
-        <Image src={img(IMAGES.windowSunset, 2000)} alt="" fill preload sizes="100vw" className="object-cover" />
-        {/* brand-tinted so the white nav and title stay readable on any part of the photo */}
-        <div className="absolute inset-0 bg-linear-to-br from-brand-900/90 via-brand-900/65 to-brand-950/40" />
+      <section className="relative overflow-hidden bg-brand-950 px-6 pb-24 pt-36 text-white">
+        <Image src="/images/my-trips-airport.webp" alt="" fill preload sizes="100vw" className="object-cover object-[88%_center] sm:object-center" />
+        <div className="absolute inset-0 bg-linear-to-r from-brand-950/85 via-brand-950/55 to-brand-950/25 sm:from-brand-950/75 sm:via-brand-950/35 sm:to-brand-950/15" />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-mist to-transparent" />
         <div className="relative mx-auto max-w-4xl">
           <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">My trips</h1>

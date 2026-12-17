@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Okaeri travel booking demo";
+export const alt = "Okaeri travel booking";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -65,7 +65,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 104, fontWeight: 800, lineHeight: 0.95, letterSpacing: -3 }}>FIND YOUR</div>
           <div style={{ fontSize: 56, fontWeight: 700, marginTop: 8 }}>NEXT GETAWAY</div>
           <div style={{ fontSize: 28, marginTop: 28, color: "rgba(255,255,255,0.82)", maxWidth: 640 }}>
-            A travel booking demo for flights, stays, rental cars and experiences.
+            Flights, stays, rental cars and experiences, from first search to boarding pass.
           </div>
         </div>
       </div>

@@ -100,8 +100,8 @@ export function Stories() {
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
                 <figcaption className="mt-8 flex items-center gap-4">
-                  <span className="relative size-14 overflow-hidden rounded-full ring-2 ring-white/60">
-                    <Image src={img(t.avatar, 200)} alt={t.name} fill sizes="56px" className="object-cover" />
+                  <span className="relative size-14 shrink-0 overflow-hidden rounded-full ring-2 ring-white/60">
+                    <Image src={`${img(t.avatar, 200)}&h=200&crop=faces`} alt={t.name} fill sizes="56px" className="object-cover" />
                   </span>
                   <span>
                     <span className="block font-semibold text-white">{t.name}</span>

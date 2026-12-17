@@ -90,7 +90,7 @@ export function BoardingPass({
             </svg>
             <span className="font-display text-lg font-semibold tracking-tight">okaeri</span>
           </span>
-          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/70">Demo {LABEL[kind]}</span>
+          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/70">{LABEL[kind]}</span>
         </div>
 
         <div className="relative mt-6">

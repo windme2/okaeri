@@ -13,7 +13,7 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
 
-const description = "Compare sample flights, hotels, rental cars and experiences in the Okaeri travel booking demo.";
+const description = "Search flights, hotels, rental cars and experiences, then book a trip and keep every boarding pass in one place with Okaeri.";
 const title = "Okaeri | Find your next getaway";
 
 export const metadata: Metadata = {
@@ -21,6 +21,8 @@ export const metadata: Metadata = {
   title,
   description,
   applicationName: "Okaeri",
+  // A portfolio piece, shared by link: keep it out of search results so nobody mistakes it for a real booking site.
+  robots: { index: false, follow: false },
   openGraph: {
     type: "website",
     siteName: "Okaeri",

@@ -45,8 +45,8 @@ export function MyTrips() {
           <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">My trips</h1>
           <p className="mt-2 text-white/70">
             {hydrated && trips.length > 0
-              ? `${trips.length} demo booking${trips.length > 1 ? "s" : ""} saved on this device.`
-              : "View and download passes for demo bookings saved on this device."}
+              ? `${trips.length} booking${trips.length > 1 ? "s" : ""} saved on this device.`
+              : "View and download passes for bookings saved on this device."}
           </p>
         </div>
       </section>

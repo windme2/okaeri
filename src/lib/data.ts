@@ -7,7 +7,7 @@ export const IMAGES = {
   windowSunset: "1488085061387-422e29b40080",
 };
 
-export type Category = "Beach" | "Mountain" | "Culture";
+export type Category = "Theme parks" | "City" | "Nature";
 
 export type TravelPackage = {
   id: string;
@@ -26,73 +26,73 @@ export type TravelPackage = {
 };
 
 export const PACKAGES: TravelPackage[] = [
-  { id: "greece", placeId: "jtr", title: "Oia Sunset Week", country: "Oia, Santorini, Greece", days: 7, nights: 6, price: 1999, rating: 4.8, reviews: 412, image: "1570077188670-e3a8d69ac5ff", category: "Beach", tag: "Bestseller" },
-  { id: "maldives", placeId: "mle", title: "Lagoon Villa Retreat", country: "Malé Atoll, Maldives", days: 6, nights: 5, price: 2749, rating: 4.9, reviews: 538, image: "1514282401047-d79a71a590e8", category: "Beach", tag: "Overwater villa" },
-  { id: "rockies", placeId: "yyc", title: "Moraine Lake Road Trip", country: "Banff, Canada", days: 8, nights: 7, price: 2049, rating: 4.7, reviews: 296, image: "1503614472-8c93d56e92ce", category: "Mountain" },
-  { id: "japan", placeId: "tyo", title: "Sakura & Fuji Journey", country: "Tokyo & Fuji, Japan", days: 9, nights: 8, price: 2449, rating: 4.9, reviews: 671, image: "1490806843957-31f4c9a91c65", category: "Culture", tag: "Sakura season" },
-  { id: "bali", placeId: "dps", title: "Bali Water Temples", country: "Ubud, Indonesia", days: 7, nights: 6, price: 949, rating: 4.8, reviews: 389, image: "1537996194471-e657df975ab4", category: "Culture" },
-  { id: "iceland", placeId: "rek", title: "South Coast Canyons", country: "Reykjavík, Iceland", days: 7, nights: 6, price: 2199, rating: 4.8, reviews: 214, image: "1504893524553-b855bce32c67", category: "Mountain", tag: "New" },
-  { id: "swiss", placeId: "zrh", title: "Valley of Waterfalls", country: "Lauterbrunnen, Switzerland", days: 6, nights: 5, price: 2049, rating: 4.9, reviews: 322, image: "1530122037265-a5f1f91d3b99", category: "Mountain" },
-  { id: "dolomites", placeId: "vce", title: "Braies Lake & Peaks", country: "Lago di Braies, Italy", days: 6, nights: 5, price: 1699, rating: 4.7, reviews: 187, image: "1476514525535-07fb3b4ae5f1", category: "Mountain" },
+  { id: "tokyo", placeId: "tyo", title: "Tokyo Disney & Neon Nights", country: "Maihama & Shibuya, Japan", days: 6, nights: 5, price: 1490, rating: 4.9, reviews: 1532, image: "1542051841857-5f90071e7989", category: "Theme parks", tag: "Bestseller" },
+  { id: "singapore", placeId: "sin", title: "Sentosa & Universal Days", country: "Sentosa, Singapore", days: 4, nights: 3, price: 689, rating: 4.8, reviews: 1204, image: "1525625293386-3f8f99389edd", category: "Theme parks", tag: "Family pick" },
+  { id: "chongqing", placeId: "ckg", title: "Chongqing City Lights", country: "Chongqing, China", days: 5, nights: 4, price: 590, rating: 4.7, reviews: 842, image: "1783368935179-dbb0e2004ab8", category: "City", tag: "Trending" },
+  { id: "osaka", placeId: "osa", title: "Osaka Universal & Old Kyoto", country: "Osaka & Kyoto, Japan", days: 6, nights: 5, price: 1290, rating: 4.8, reviews: 987, image: "1589452271712-64b8a66c7b71", category: "Theme parks" },
+  { id: "fukuoka", placeId: "fuk", title: "Kyushu Onsen Trail", country: "Fukuoka & Beppu, Japan", days: 6, nights: 5, price: 1190, rating: 4.8, reviews: 463, image: "1698790473387-4e09197c7a38", category: "Nature" },
+  { id: "seoul", placeId: "sel", title: "Seoul Palaces & Nami Island", country: "Seoul, South Korea", days: 5, nights: 4, price: 890, rating: 4.7, reviews: 1018, image: "1517154421773-0529f29ea451", category: "City" },
+  { id: "australia", placeId: "syd", title: "Sydney & Great Ocean Road", country: "Sydney, Australia", days: 9, nights: 8, price: 2390, rating: 4.9, reviews: 376, image: "1506973035872-a4ec16b8e8d9", category: "Nature", tag: "Long trip" },
+  { id: "swiss", placeId: "zrh", title: "Swiss Alps by Rail", country: "Interlaken, Switzerland", days: 8, nights: 7, price: 2890, rating: 4.9, reviews: 322, image: "1530122037265-a5f1f91d3b99", category: "Nature" },
 ];
 
 export const DESTINATIONS = [
-  { placeId: "par", name: "Paris", country: "France", image: "1502602898657-3e91760cbb34", trips: 128 },
-  { placeId: "kyo", name: "Kyoto", country: "Japan", image: "1493976040374-85c8e12f0c0e", trips: 96 },
-  { placeId: "dxb", name: "Dubai", country: "UAE", image: "1512453979798-5ea266f8880c", trips: 84 },
-  { placeId: "cun", name: "Tulum", country: "Mexico", image: "1507525428034-b723cf961d3e", trips: 62 },
-  { placeId: "cha", name: "Mont Blanc", country: "France · Italy", image: "1506905925346-21bda4d32df4", trips: 41 },
-  { placeId: "slc", name: "Utah", country: "United States", image: "1500530855697-b586d89ba3ee", trips: 57 },
+  { placeId: "tyo", name: "Tokyo & Fuji", country: "Japan", image: "1490806843957-31f4c9a91c65", trips: 236 },
+  { placeId: "ckg", name: "Chongqing", country: "China", image: "1723242015581-54006fff9204", trips: 214 },
+  { placeId: "sin", name: "Singapore", country: "Singapore", image: "1508964942454-1a56651d54ac", trips: 143 },
+  { placeId: "fuk", name: "Fukuoka", country: "Japan", image: "1605088298038-2876387a80c1", trips: 97 },
+  { placeId: "syd", name: "Sydney", country: "Australia", image: "1523482580672-f109ba8cb9be", trips: 68 },
+  { placeId: "hkg", name: "Hong Kong", country: "China", image: "1536599018102-9f803c140fc1", trips: 121 },
 ];
 
 export const PLANS = [
   {
-    name: "Economy",
-    blurb: "Great value for smart travelers",
-    price: 499,
-    features: ["Economy class flights", "20kg baggage", "Standard hotels", "Airport transfers"],
+    name: "Light",
+    blurb: "A carry-on and a good bed",
+    price: 290,
+    features: ["Economy seat, 7kg carry-on", "3-star city hotel", "Airport rail pass", "10GB travel eSIM"],
   },
   {
-    name: "Premium",
-    blurb: "Comfort and convenience",
-    price: 899,
+    name: "Plus",
+    blurb: "Room to stretch out",
+    price: 690,
     featured: true,
-    features: ["Premium economy flights", "25kg baggage", "4-star hotels", "Airport transfers", "City tours"],
+    features: ["23kg checked bag", "4-star hotel with breakfast", "Private airport pickup", "Seat selection", "Travel insurance"],
   },
   {
-    name: "Business",
-    blurb: "Luxury and flexibility",
-    price: 1499,
-    features: ["Business class flights", "30kg baggage", "5-star hotels", "Airport transfers", "City tours", "Lounge access"],
+    name: "Signature",
+    blurb: "Upgraded at every step",
+    price: 1390,
+    features: ["Premium economy seat", "Two 23kg checked bags", "Boutique hotel", "Private transfers both ways", "One guided day tour", "Fast-track security"],
   },
   {
-    name: "Luxury",
-    blurb: "The ultimate travel experience",
-    price: 2499,
-    features: ["First class flights", "35kg baggage", "Premium hotels & villas", "Private transfers", "Exclusive experiences", "24/7 concierge"],
+    name: "Private",
+    blurb: "Everything arranged for you",
+    price: 2790,
+    features: ["Business class seat", "Suite at a 5-star hotel", "Private driver every day", "Personal trip planner", "Skip-the-line tickets", "Free date changes"],
   },
 ];
 
 export const TESTIMONIALS = [
   {
-    quote: "The best travel experience we've ever had. Every transfer, every hotel, every little detail was perfectly organized.",
-    name: "Sarah J.",
-    place: "New York, USA",
-    trip: "Oia Sunset Week",
-    avatar: "1494790108377-be9c29b29330",
+    quote: "Two full days at Tokyo Disney and we never once queued for a taxi. The kids still talk about the DisneySea night show.",
+    name: "Pimchanok S.",
+    place: "Bangkok, Thailand",
+    trip: "Tokyo Disney & Neon Nights",
+    avatar: "1597349789235-c8e2c85880d1",
   },
   {
-    quote: "Okaeri found us a cherry-blossom itinerary in Japan that felt handcrafted. Their concierge answered at 3am without a sigh.",
-    name: "Daniel K.",
-    place: "London, UK",
-    trip: "Sakura & Fuji Journey",
-    avatar: "1500648767791-00dcc994a43e",
+    quote: "My wife and I wanted a slow trip. Two nights of onsen in Yufuin, the hells of Beppu, and trains that were never a minute late.",
+    name: "Thanawut P.",
+    place: "Chiang Mai, Thailand",
+    trip: "Kyushu Onsen Trail",
+    avatar: "1525748822304-6807cb1348ab",
   },
   {
-    quote: "Booked the Maldives in five minutes and paid less than anywhere else. The overwater villa was a dream come true.",
-    name: "Mia L.",
-    place: "Melbourne, Australia",
-    trip: "Lagoon Villa Retreat",
-    avatar: "1544005313-94ddf0286df2",
+    quote: "Chongqing at night looks unreal. Our guide knew exactly where to stand for the Hongyadong lights, and the hotpot was the best meal of the trip.",
+    name: "Chanida K.",
+    place: "Phuket, Thailand",
+    trip: "Chongqing City Lights",
+    avatar: "1771757019737-4468ded75c97",
   },
 ];

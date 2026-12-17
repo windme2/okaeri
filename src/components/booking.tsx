@@ -231,10 +231,10 @@ function BookingModal({ item, onClose }: { item: BookingItem; onClose: () => voi
                 disabled={status === "loading"}
                 className="relative flex h-12 w-full items-center justify-center overflow-hidden rounded-2xl bg-brand-600 sm:h-14 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700 disabled:cursor-wait"
               >
-                {status === "loading" ? "Saving booking…" : "Confirm demo booking"}
+                {status === "loading" ? "Saving booking…" : "Confirm booking"}
               </button>
               <p className="flex items-center justify-center gap-1.5 text-xs text-slate-500">
-                <ShieldCheck className="size-3.5 text-brand-500" /> This is a demo. No payment is taken.
+                <ShieldCheck className="size-3.5 text-brand-500" /> No payment is taken.
               </p>
             </motion.div>
           ) : (
@@ -255,7 +255,7 @@ function BookingModal({ item, onClose }: { item: BookingItem; onClose: () => voi
                   <Check className="size-5" strokeWidth={3} />
                 </motion.span>
                 <div>
-                  <h4 className="font-display text-lg font-semibold leading-tight">Demo booking saved</h4>
+                  <h4 className="font-display text-lg font-semibold leading-tight">Booking saved</h4>
                   <p className="text-xs text-slate-500">
                     Saved to{" "}
                     {/* the modal lives in the root layout, so close it or it would follow us to /trips */}

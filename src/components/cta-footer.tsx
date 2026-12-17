@@ -35,7 +35,7 @@ export function CallToAction() {
             Try the newsletter signup
           </motion.h2>
           <p className="mt-4 text-white/80">
-            This form is part of the demo. No emails are sent.
+            Leave an email to see how signup works. Nothing is sent.
           </p>
 
           <form
@@ -64,7 +64,7 @@ export function CallToAction() {
               <AnimatePresence mode="wait" initial={false}>
                 {sent ? (
                   <motion.span key="ok" initial={{ scale: 0 }} animate={{ scale: 1 }} className="flex items-center gap-1.5">
-                    <Check className="size-4" /> Demo complete
+                    <Check className="size-4" /> All set
                   </motion.span>
                 ) : (
                   <motion.span key="go" exit={{ x: 30, y: -30, opacity: 0 }} className="flex items-center gap-1.5">
@@ -99,7 +99,7 @@ export function Footer() {
         <div className="col-span-2 md:col-span-1">
           <Logo />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-slate-500">
-            Okaeri means &ldquo;welcome home&rdquo; in Japanese. Explore the travel booking demo and keep your sample passes in My trips.
+            Okaeri means &ldquo;welcome home&rdquo; in Japanese. Plan a trip from first search to boarding pass, and keep your passes in My trips.
           </p>
         </div>
         <div>

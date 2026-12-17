@@ -7,14 +7,14 @@ import { SectionHeading } from "./reveal";
 const STEPS = [
   { icon: MapPin, title: "Search a destination", text: "Choose where to go and add dates if you have them." },
   { icon: PackageOpen, title: "Compare options", text: "Filter search results or open a package to see its itinerary." },
-  { icon: CheckCircle, title: "Confirm a demo booking", text: "Review the details and estimated total. No payment is taken." },
+  { icon: CheckCircle, title: "Confirm your booking", text: "Review the details and estimated total. No payment is taken." },
   { icon: Ticket, title: "Download your pass", text: "Save a PNG now or find it later in My trips." },
 ];
 
 export function HowToBook() {
   return (
     <section id="how" className="mx-auto max-w-7xl scroll-mt-24 px-6 pt-28">
-      <SectionHeading title="How the demo works" className="text-center" />
+      <SectionHeading title="How it works" className="text-center" />
 
       <div className="relative mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {STEPS.map(({ icon: Icon, title, text }, i) => (

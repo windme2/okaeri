@@ -624,7 +624,7 @@ function Results({
           Show {Math.min(more, PAGE)} more
         </button>
       )}
-      <p className="mt-3 text-xs text-slate-500">Sample offers and prices for this demo.</p>
+      <p className="mt-3 text-xs text-slate-500">Sample offers and prices.</p>
     </div>
   );
 }

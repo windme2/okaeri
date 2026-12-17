@@ -10,7 +10,7 @@ import { PackageDrawer } from "./package-drawer";
 import { Money, useWishlist } from "./prefs";
 import { SectionHeading } from "./reveal";
 
-const FILTERS: ("All" | Category)[] = ["All", "Beach", "Mountain", "Culture"];
+const FILTERS: ("All" | Category)[] = ["All", "Theme parks", "City", "Nature"];
 
 export function Packages() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");

@@ -32,7 +32,7 @@ export function Destinations({ home }: { home: string }) {
           }
         />
         <p className="max-w-sm text-slate-500">
-          From neon skylines to silent glaciers, these are the places our travelers can&apos;t stop booking this season.
+          From Mount Fuji in bloom to Chongqing&apos;s neon cliffs, these are the places our travelers can&apos;t stop booking this season.
         </p>
       </div>
 

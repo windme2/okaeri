@@ -3,8 +3,10 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
+import { useRef } from "react";
 import { DESTINATIONS, img } from "@/lib/data";
 import { requestSearch } from "@/lib/search-bus";
+import { CarouselDots, scrollToCard, useCarouselIndex } from "./carousel-dots";
 import { SectionHeading } from "./reveal";
 
 // Bento spans for the 6 destinations on large screens
@@ -18,7 +20,8 @@ const SPANS = [
 ];
 
 export function Destinations({ home }: { home: string }) {
-
+  const track = useRef<HTMLDivElement>(null);
+  const active = useCarouselIndex(track);
   return (
     <section id="destinations" className="mx-auto max-w-7xl scroll-mt-24 px-6 pt-28">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -37,7 +40,11 @@ export function Destinations({ home }: { home: string }) {
       </div>
 
 
-      <div className="mt-12 grid auto-rows-[220px] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Mobile: a swipeable row of tall cards. sm and up: the bento grid. */}
+      <div
+        ref={track}
+        className="-mx-6 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden scroll-px-6 px-6 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:auto-rows-[220px] sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden"
+      >
         {DESTINATIONS.map((d, i) => (
           <motion.a
             key={d.name}
@@ -49,9 +56,9 @@ export function Destinations({ home }: { home: string }) {
             aria-label={`Search flights to ${d.name}`}
             initial={{ opacity: 0, y: 40, clipPath: "inset(12% 12% 12% 12% round 28px)" }}
             whileInView={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 28px)" }}
-            viewport={{ once: true, margin: "-60px" }}
+            viewport={{ once: true, margin: "-60px 0px" }}
             transition={{ duration: 1.1, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
-            className={`group relative overflow-hidden rounded-[28px] ${SPANS[i]}`}
+            className={`group relative h-[340px] w-[78%] shrink-0 snap-start overflow-hidden rounded-[28px] sm:h-auto sm:w-auto ${SPANS[i]}`}
           >
             <Image
               src={img(d.image, 1200)}
@@ -75,6 +82,13 @@ export function Destinations({ home }: { home: string }) {
           </motion.a>
         ))}
       </div>
+      <CarouselDots
+        count={DESTINATIONS.length}
+        active={active}
+        onSelect={(i) => scrollToCard(track.current, i)}
+        label="Destinations"
+        className="mt-3 sm:hidden"
+      />
     </section>
   );
 }

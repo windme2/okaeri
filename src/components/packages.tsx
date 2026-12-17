@@ -53,7 +53,7 @@ export function Packages() {
 
       <motion.div
         layout
-        className="-mx-6 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-6 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden"
+        className="-mx-6 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden scroll-px-6 px-6 pb-6 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden"
       >
         <AnimatePresence mode="popLayout">
           {list.map((p, i) => (
@@ -77,7 +77,7 @@ function PackageCard({ p, index, onOpen }: { p: TravelPackage; index: number; on
       initial={{ opacity: 0, y: 30, scale: 0.96 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.25 } }}
-      viewport={{ once: true, margin: "-40px" }}
+      viewport={{ once: true, margin: "-40px 0px" }}
       transition={{ duration: 0.7, delay: (index % 4) * 0.07, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ y: -8 }}
       className="group relative flex w-[82%] shrink-0 snap-start cursor-pointer flex-col overflow-hidden rounded-3xl bg-white shadow-soft sm:w-auto ring-1 ring-brand-100/70 transition-shadow duration-500 hover:shadow-lift"

@@ -1,5 +1,5 @@
-export const img = (id: string, w = 1200) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+export const img = (id: string, w = 1200, q = 80) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=${q}`;
 
 export const IMAGES = {
   heroSky: "1436491865332-7a61a109cc05",

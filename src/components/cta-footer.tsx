@@ -12,14 +12,14 @@ import { Logo } from "./paper-plane";
 export function CallToAction() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
+  const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
 
   return (
     <section className="px-4 pt-28 sm:px-6">
       <div ref={ref} className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[40px]">
-        <motion.div className="absolute inset-[-12%_0] -z-20" style={{ y }}>
+        <motion.div className="absolute inset-[-16%_0] -z-20" style={{ y }}>
           <Image src={img(IMAGES.roadTrip, 2000)} alt="Vintage van on a desert road between red rock formations" fill sizes="100vw" className="object-cover" />
         </motion.div>
         <div className="absolute inset-0 -z-10 bg-linear-to-r from-brand-950/85 via-brand-900/60 to-transparent" />

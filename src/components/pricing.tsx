@@ -30,7 +30,7 @@ export function Pricing() {
           </div>
           <button
             onClick={() => setCouple((c) => !c)}
-            className="flex items-center gap-3 rounded-full bg-white/10 p-1 pr-4 text-sm font-medium text-white ring-1 ring-white/20 backdrop-blur"
+            className="flex shrink-0 items-center gap-3 whitespace-nowrap rounded-full bg-white/10 p-1 pr-4 text-sm font-medium text-white ring-1 ring-white/20 backdrop-blur"
             role="switch"
             aria-checked={couple}
           >
@@ -62,7 +62,7 @@ export function Pricing() {
                 }`}
               >
                 {plan.featured && (
-                  <span className="absolute -top-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-linear-to-r from-amber-400 to-orange-400 px-3 py-1 text-xs font-bold text-white shadow-lg">
+                  <span className="absolute -top-3 left-1/2 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full bg-linear-to-r from-amber-400 to-orange-400 px-3 py-1 text-xs font-bold text-white shadow-lg">
                     <Sparkles className="size-3" /> Most popular
                   </span>
                 )}

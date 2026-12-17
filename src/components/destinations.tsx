@@ -61,12 +61,12 @@ export function Destinations({ home }: { home: string }) {
               className="object-cover transition-transform duration-[1.4s] ease-out-expo group-hover:scale-110"
             />
             <div className="absolute inset-0 bg-linear-to-t from-brand-950/80 via-brand-950/10 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-white">
+            <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-3 gap-y-2 p-5 text-white sm:p-6">
               <div>
                 <p className="text-xs uppercase tracking-[0.2em] text-white/70">{d.country}</p>
                 <h3 className="font-display text-2xl font-semibold sm:text-3xl">{d.name}</h3>
               </div>
-              <span className="flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-xs font-semibold ring-1 ring-white/30 backdrop-blur transition-all duration-500 group-hover:bg-white group-hover:text-brand-700">
+              <span className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white/15 px-4 py-2 text-xs font-semibold ring-1 ring-white/30 backdrop-blur transition-all duration-500 group-hover:bg-white group-hover:text-brand-700">
                 <span className="group-hover:hidden">{d.trips} trips</span>
                 <span className="hidden group-hover:inline">Find flights</span>
                 <ArrowRight className="size-3.5 -ml-1 w-0 opacity-0 transition-all duration-500 group-hover:ml-0 group-hover:w-3.5 group-hover:opacity-100" />

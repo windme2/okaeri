@@ -17,7 +17,7 @@ export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.08, 1.2]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.16]);
   const planeX = useTransform(scrollYProgress, [0, 1], [0, 220]);
   const planeY = useTransform(scrollYProgress, [0, 1], [0, -160]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, 90]);
@@ -25,14 +25,15 @@ export function Hero() {
 
   return (
     <section ref={ref} id="top" className="relative">
-      <div className="relative isolate flex min-h-svh flex-col overflow-hidden pb-56 sm:pb-48">
+      <div className="relative isolate flex flex-col overflow-hidden pb-48 sm:min-h-[calc(100svh-4rem)] sm:pb-48 sm:[@media(max-height:860px)]:pb-40">
         {/* Background photo with parallax */}
         <motion.div className="absolute inset-0 -z-20" style={{ y: bgY, scale: bgScale }}>
           <Image
-            src={img(IMAGES.heroSky, 2400)}
+            src={img(IMAGES.heroSky, 3840, 90)}
             alt="Airplane wing above a sea of clouds at golden hour"
             fill
             preload
+            quality={90}
             sizes="100vw"
             className="object-cover object-[70%_center]"
           />
@@ -42,7 +43,7 @@ export function Hero() {
 
         {/* Flight path + plane */}
         <motion.div
-          className="pointer-events-none absolute right-[7%] top-[12%] hidden w-[20vw] max-w-[300px] md:block"
+          className="pointer-events-none absolute right-[7%] top-[19%] hidden w-[20vw] max-w-[300px] md:block"
           style={{ x: planeX, y: planeY }}
         >
           <motion.div
@@ -92,7 +93,7 @@ export function Hero() {
           <h1 className="font-display font-bold uppercase leading-[0.95] text-white">
             <span className="block overflow-hidden">
               <motion.span
-                className="block text-[13vw] tracking-tight sm:text-7xl lg:text-[clamp(5rem,9vw,8.5rem)]"
+                className="block text-[13vw] tracking-tight sm:text-7xl lg:text-[clamp(4.5rem,min(9vw,15svh),8.5rem)]"
                 initial={{ y: "105%" }}
                 animate={{ y: 0 }}
                 transition={{ duration: 1.1, delay: 0.1, ease }}

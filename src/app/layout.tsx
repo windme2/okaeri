@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${outfit.variable} ${caveat.variable} h-full antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${jakarta.variable} ${outfit.variable} ${caveat.variable} h-full antialiased`}>
       <body className="min-h-full overflow-x-clip font-sans">
         <BookingProvider>{children}</BookingProvider>
       </body>
